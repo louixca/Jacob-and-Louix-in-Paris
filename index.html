@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head><script type='text/javascript' nonce='Da3enCo1A+FQWyWSiMrf6w==' src='https://contribution.usercontent.google.com/8zNyYJ6BZo1DDo-fjnDPobDbQcxGKFqySoy0rrCx1lvrNrF0sGhtSIcRVeHsqFRrLMZfCVtQQZhAB41PAee1L5vv3KfSdSq5HmmvHY3QXHst68JQ53zPjrqCEf0viACZ66u34mQK8OV_xYpenWsGohrl7PQs1xZBedyamcZfJ1iwOknWdKckpPlsgkbDCevNGygIew_WwUYqtp9mhA_juA3dM9VuTzAgEm3xEVLaqzkoDVda2OBINXv44EtJmiinfPoXwfNrLRX7PPzrTFcuKMFtnwqg6GRGJ4eZWzMaCrJcax38fAAC0_Z-5qP2iKcS8O88Ii9291G5jlFizC16RgXZwFdjP5deeyG6o4_I2jRZ5eewdiovgEdD6ZnXk4vFMa0QqIpbR65TdgC4TXAk0fEf8v_NR-8kxAfXDWTLnDbm1fr_nBlLoWWxgbuLY8muN2AH6PIfOAU7Lpm-SrskQ1bXC8cPxakUXFdrRpX0s-uh3dwYkCWrRRv7IW6vd6o9r360QYiFXGRyHmWb8kitYGaDZIPqKgQxntinXfihURAUQU_zS3o-ff-0RRGM-Wnog9zTlunpNlRccgn3PopLR5V8AZwFvW_TeKA8Vr34ZYbpW9s2_LSBflwBeYSvnDffcsRisPK6d9z3tvvb2GrrIdqQx3T7JBmJ_sNUKPFESEUlYT7kWJnd7uDioQMs-rXDfJW6gi0OLWn7GlVZ0g'></script>
+<head><script type='text/javascript' nonce='Pi0YoAd7kzh5FR9qYbuS9A==' src='https://contribution.usercontent.google.com/60-rG4dceO7qJmuxgrkvbYw5ds4fcuWRleRdvWVSpyIVFPTmZEm17ADvPM2_x1NbsrZlDdFEPBxsHYeaQMKliMaaZIYeVyBSk9N-lTVpu0Lj742zGciYvjSr2Bcsy5tY6uwNiv9dJXuh1S05l6RMNZTR8p8l8X_gEW0svrRUhHXBY0EznXytolHdab2m6o8ncPCJ3y3975po1IJ_aPmxnFEjD2Rd0xwPOVVLwEKqnYLJIPYSZO9yiTuJzdZ7sN1q_nQCBuVJ3n7-HMo-xkju0eUNKdAOuaMkrqSuiF2_BYqwWxLfxr6vckE8-2TsFjKb-ktjPBvw7i09_GsV1dVWEqB3ziklJ-e1hO-uLlmEW1uy0ZXeCdkP9_psXsHMcncDL4Ct__Z17HznHURG6l--iNzbDmT_j7mff4h1RWQBoBu8RMCscxFqCjHxXVx7JGGI96kUtuLrxqHt8TjfbZOGFwzcJPZOZj9mdhqjIymVFYXqn3EWhnGTr_J61YlNNIRB2fIV75TuHfRgxUYVkVley0vdU8nhXdT_spGzcx6wIPKOldl0Z6MnJA364_pPmtNnWWx2D8hvDBgtwI6KZtD0RAonHb8krQrD-r2mWAwZsygfjqyh7dXIekLHKotJ9mmyNxxyVkDBZkqkDjvkr_f6F0Yg0cb3WeuUT2RL_jYT7k83IUCvFRAdGmq9uDJDpltSok0W_3hpTuQNDIAkaQ'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Europe Trip • Paris &amp; Barcelona</title>
@@ -26,7 +26,7 @@
     .hairline { border: 1px solid rgba(255,255,255,0.08); }
     html:not(.dark) .hairline { border: 1px solid rgba(15,23,42,0.09); }
     .idea-card {
-      transform: rotate(-0.6deg);
+      transform: rotate(-0.5deg);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .idea-card:hover { transform: rotate(0deg) translateY(-1px); }
@@ -41,13 +41,39 @@
       border-right: 2px solid #94a3b8;
       border-radius: 2px 2px 0 0;
       opacity: 0.7;
+      pointer-events: none;
     }
+    .resize-handle {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 8px;
+      cursor: ns-resize;
+      border-bottom-left-radius: 0.75rem;
+      border-bottom-right-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .resize-handle::after {
+      content: '';
+      width: 24px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.45);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .event-card:hover .resize-handle::after,
+    .event-card.resizing .resize-handle::after { opacity: 1; }
     .slot-grid::-webkit-scrollbar { height: 8px; width: 8px; }
     .slot-grid::-webkit-scrollbar-track { background: transparent; }
     .slot-grid::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 999px; }
-    .drop-highlight { background: rgba(99,102,241,0.16) !important; outline: 1px dashed rgba(99,102,241,0.7); }
+    .drop-highlight { background: rgba(99,102,241,0.22) !important; outline: 1px dashed rgba(99,102,241,0.85); }
     .hover-add-btn { opacity: 0; transition: opacity 0.15s ease; }
     .time-slot:hover .hover-add-btn { opacity: 1; }
+    .dragging-card { opacity: 0.45; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen transition-colors duration-200">
@@ -86,16 +112,33 @@
           <span id="themeIcon">☀️</span>
         </button>
 
-        <!-- Identity Switcher / Auth -->
+        <!-- Identity Switcher -->
         <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-elevated hairline text-xs">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <select id="userSelect" class="bg-transparent outline-none font-medium cursor-pointer">
             <option value="Louix">Louix</option>
             <option value="Jacob">Jacob</option>
           </select>
-          <button id="authBtn" class="hidden text-[11px] px-2 py-0.5 rounded-md bg-indigo-600 text-white hover:bg-indigo-500">Sign In</button>
         </div>
       </div>
+    </div>
+
+    <!-- IDEA DUMP QUICK INPUT BAR (placed right BEFORE Jump to Day) -->
+    <div id="ideaDumpBar" class="border-t border-slate-200/70 dark:border-white/5 px-4 py-2 max-w-[1600px] mx-auto flex flex-wrap items-center gap-2">
+      <span class="text-[11px] font-medium text-amber-600 dark:text-amber-400 shrink-0">💡 Idea Dump:</span>
+      <form id="ideaDumpForm" class="flex-1 flex flex-wrap items-center gap-1.5 min-w-[260px]">
+        <input id="dumpTitle" required placeholder="Dump an idea, restaurant, wine bar, or link to review later..." class="flex-1 min-w-[180px] px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+        <select id="dumpCategory" class="px-2 py-1 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none">
+          <option value="activity">Activity</option>
+          <option value="dining">Dining</option>
+          <option value="transit">Transit</option>
+        </select>
+        <input id="dumpUrl" type="url" placeholder="Link (optional)" class="w-36 px-2 py-1 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none hidden sm:block" />
+        <button type="submit" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition shrink-0">Post Idea</button>
+      </form>
+      <button onclick="document.getElementById('ideaLogSection').scrollIntoView({behavior:'smooth'})" class="text-[11px] text-slate-500 dark:text-zinc-400 hover:text-amber-500 shrink-0">
+        View Log (<span id="dumpCountBadge">0</span>) ↓
+      </button>
     </div>
 
     <!-- Quick-Access Day 1-9 Bar (Itinerary Only) -->
@@ -146,21 +189,39 @@
     </section>
 
     <!-- ITINERARY TAB -->
-    <section id="tab-itinerary" class="space-y-3">
+    <section id="tab-itinerary" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-500/30">📌 Idea (Memo Note)</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-500/30">✓ Planned / Paid (Stapled)</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-500/30">🏛 Activity</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-500/15 text-orange-800 dark:text-orange-300 border border-orange-300/60 dark:border-orange-500/30">🍷 Dining</span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border border-indigo-300/60 dark:border-indigo-500/30">🚄 Transit</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-500/30">📌 Idea Status</span>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="openItemModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition">+ Add Item</button>
-          <span class="text-slate-500 dark:text-zinc-400 hidden sm:inline">Drag cards up/down or across days • Hover any slot to insert</span>
+          <span class="text-slate-500 dark:text-zinc-400 hidden sm:inline">Drag cards to move • Drag bottom edge to resize duration</span>
         </div>
       </div>
 
       <!-- Horizontal Scrollable Calendar -->
       <div id="calendarBoard" class="slot-grid flex gap-4 overflow-x-auto pb-4 items-start snap-x"></div>
+
+      <!-- IDEA LOG / FORUM THREADS (AT BOTTOM SO IT NEVER DROWNS ITINERARY) -->
+      <div id="ideaLogSection" class="pt-6 border-t border-slate-200 dark:border-white/10 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold flex items-center gap-2">💡 Idea Dump Log &amp; Discussion Threads</h2>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Dump ideas in the top bar anytime. Discuss below, vote, and click <strong>Add to Itinerary</strong> once you both agree.</p>
+          </div>
+          <div class="flex items-center gap-1 text-xs bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline">
+            <button onclick="setDumpFilter('all')" class="dump-filter px-2.5 py-1 rounded-lg" data-df="all">All</button>
+            <button onclick="setDumpFilter('activity')" class="dump-filter px-2.5 py-1 rounded-lg" data-df="activity">Activity</button>
+            <button onclick="setDumpFilter('dining')" class="dump-filter px-2.5 py-1 rounded-lg" data-df="dining">Dining</button>
+            <button onclick="setDumpFilter('transit')" class="dump-filter px-2.5 py-1 rounded-lg" data-df="transit">Transit</button>
+          </div>
+        </div>
+        <div id="ideaLogList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
     </section>
 
     <!-- EXPENSES TAB -->
@@ -290,10 +351,11 @@
           <select id="imDay" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></select>
         </div>
         <div>
-          <label class="block text-slate-500 mb-1">Type</label>
+          <label class="block text-slate-500 mb-1">Category</label>
           <select id="imType" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline">
-            <option value="activity">Activity / Dining</option>
-            <option value="transit">Transit</option>
+            <option value="activity">🏛 Activity</option>
+            <option value="dining">🍷 Dining</option>
+            <option value="transit">🚄 Transit</option>
           </select>
         </div>
       </div>
@@ -313,8 +375,13 @@
             <option value="60" selected>1h</option>
             <option value="90">1h 30m</option>
             <option value="120">2h</option>
+            <option value="150">2h 30m</option>
             <option value="180">3h</option>
+            <option value="210">3h 30m</option>
             <option value="240">4h</option>
+            <option value="300">5h</option>
+            <option value="360">6h</option>
+            <option value="390">6h 30m</option>
           </select>
         </div>
         <div>
@@ -360,13 +427,12 @@
     // 1. PASTE YOUR FIREBASE CONFIG BELOW (Project Settings -> 2027 Europe Trip)
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyB_1WpQBwBDeDXxpVBZPW9HRvAfPPrHYI8",
-      authDomain: "frosthaven-tracker-3c66c.firebaseapp.com",
-      projectId: "frosthaven-tracker-3c66c",
-      storageBucket: "frosthaven-tracker-3c66c.firebasestorage.app",
-      messagingSenderId: "876579701313",
-      appId: "1:876579701313:web:01a903ee9d8969f4b43cc0",
-      measurementId: "G-K5WK6T3P1Q"
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
     const START_HOUR = 8;
@@ -378,8 +444,14 @@
     let fxRate = 8.42;
     let selectedIds = new Set();
     let taskFilter = 'all';
+    let dumpFilter = 'all';
     let currentUser = localStorage.getItem('trip_user') || 'Louix';
     let dragItemId = null;
+
+    // Resize state
+    let resizingId = null;
+    let resizeStartY = 0;
+    let resizeStartDur = 60;
 
     // Default Hotels
     const HOTELS = {
@@ -401,20 +473,44 @@
       ],
       items: [
         { id: 'i1', day: 1, type: 'transit', title: 'CDG → Saint-Germain (RER B)', start: '10:00', duration: 60, status: 'planned', price: 13.00, priceDesc: 'per person', url: 'https://www.ratp.fr/', notes: 'Direct train to Saint-Michel' },
-        { id: 'i2', day: 1, type: 'activity', title: 'Lunch at Kodawari Ramen (Tsukiji)', start: '12:30', duration: 60, status: 'idea', price: 24.00, priceDesc: 'per person est.', url: 'https://www.kodawari-ramen.com/', notes: 'Fish broth ramen, arrive early' },
-        { id: 'i3', day: 1, type: 'activity', title: 'Seine River Walk & Wine Bar (La Buvette)', start: '17:30', duration: 90, status: 'idea', price: 32.00, priceDesc: 'per person', url: '', notes: 'Natural wines & small plates' },
+        { id: 'i2', day: 1, type: 'dining', title: 'Lunch at Kodawari Ramen (Tsukiji)', start: '12:30', duration: 60, status: 'idea', price: 24.00, priceDesc: 'per person est.', url: 'https://www.kodawari-ramen.com/', notes: 'Fish broth ramen, arrive early' },
+        { id: 'i3', day: 1, type: 'dining', title: 'Seine River Walk & Wine Bar (La Buvette)', start: '17:30', duration: 90, status: 'idea', price: 32.00, priceDesc: 'per person', url: '', notes: 'Natural wines & small plates' },
         { id: 'i4', day: 2, type: 'activity', title: 'Eiffel Tower Summit', start: '09:30', duration: 90, status: 'planned', price: 35.30, priceDesc: 'per person', url: 'https://www.toureiffel.paris/', notes: 'Book 60 days in advance' },
-        { id: 'i5', day: 2, type: 'activity', title: 'Bistrot Paul Bert (Classic French)', start: '19:30', duration: 120, status: 'idea', price: 65.00, priceDesc: 'per person est.', url: '', notes: 'Reserve by phone for steak frites & Burgundy' },
+        { id: 'i5', day: 2, type: 'dining', title: 'Bistrot Paul Bert (Classic French)', start: '19:30', duration: 120, status: 'idea', price: 65.00, priceDesc: 'per person est.', url: '', notes: 'Reserve by phone for steak frites & Burgundy' },
         { id: 'i6', day: 3, type: 'transit', title: 'TGV Paris Est → Reims', start: '08:30', duration: 60, status: 'idea', price: 28.00, priceDesc: 'per person advance', url: 'https://www.sncf-connect.com/', notes: '45-min high-speed ride' },
         { id: 'i7', day: 3, type: 'activity', title: 'Champagne House Cellar Tasting', start: '10:30', duration: 120, status: 'idea', price: 45.00, priceDesc: 'per person', url: '', notes: 'Taittinger or Veuve Clicquot caves' },
-        { id: 4, day: 4, type: 'activity', title: 'Louvre Museum', start: '09:00', duration: 150, status: 'planned', price: 22.00, priceDesc: 'per person', url: 'https://www.louvre.fr/', notes: 'Enter via Carrousel du Louvre' },
-        { id: 'i9', day: 4, type: 'activity', title: 'Caves Legrand Wine Tasting', start: '16:30', duration: 90, status: 'idea', price: 50.00, priceDesc: 'per person', url: 'https://www.caves-legrand.com/', notes: 'Historic wine shop in Galerie Vivienne' },
+        { id: 'i8', day: 4, type: 'activity', title: 'Louvre Museum', start: '09:00', duration: 150, status: 'planned', price: 22.00, priceDesc: 'per person', url: 'https://www.louvre.fr/', notes: 'Enter via Carrousel du Louvre' },
+        { id: 'i9', day: 4, type: 'dining', title: 'Caves Legrand Wine Tasting', start: '16:30', duration: 90, status: 'idea', price: 50.00, priceDesc: 'per person', url: 'https://www.caves-legrand.com/', notes: 'Historic wine shop in Galerie Vivienne' },
         { id: 'i10', day: 5, type: 'transit', title: 'TGV INOUI Paris Gare de Lyon → Barcelona Sants', start: '09:30', duration: 390, status: 'planned', price: 89.00, priceDesc: 'per person', url: 'https://www.sncf-connect.com/', notes: 'Scenic 6.5h rail journey' },
         { id: 'i11', day: 6, type: 'activity', title: 'Sagrada Família Guided Entry', start: '09:30', duration: 90, status: 'planned', price: 30.00, priceDesc: 'per person', url: 'https://sagradafamilia.org/', notes: 'Morning light through stained glass' },
-        { id: 'i12', day: 6, type: 'activity', title: 'El Xampanyet (Cava & Tapas)', start: '19:00', duration: 90, status: 'idea', price: 35.00, priceDesc: 'per person est.', url: '', notes: 'House cava & anchovies in El Born' },
+        { id: 'i12', day: 6, type: 'dining', title: 'El Xampanyet (Cava & Tapas)', start: '19:00', duration: 90, status: 'idea', price: 35.00, priceDesc: 'per person est.', url: '', notes: 'House cava & anchovies in El Born' },
         { id: 'i13', day: 7, type: 'activity', title: 'Penedès Cava Winery Tour', start: '10:30', duration: 180, status: 'idea', price: 55.00, priceDesc: 'per person', url: '', notes: 'Optional half-day near Montserrat' },
-        { id: 'i14', day: 8, type: 'activity', title: 'La Boqueria Market Seafood & Jamón', start: '11:00', duration: 90, status: 'idea', price: 28.00, priceDesc: 'per person est.', url: '', notes: 'El Quim de la Boqueria counter' },
+        { id: 'i14', day: 8, type: 'dining', title: 'La Boqueria Market Seafood & Jamón', start: '11:00', duration: 90, status: 'idea', price: 28.00, priceDesc: 'per person est.', url: '', notes: 'El Quim de la Boqueria counter' },
         { id: 'i15', day: 9, type: 'transit', title: 'Barcelona City → BCN Airport (Aerobús)', start: '11:00', duration: 60, status: 'planned', price: 7.25, priceDesc: 'per person', url: 'https://www.aerobusbarcelona.es/', notes: 'Flight back to HK' }
+      ],
+      ideaLogs: [
+        {
+          id: 'd1',
+          title: 'Frenchie Wine Bar (Bar à Vins, Rue du Nil)',
+          category: 'dining',
+          url: 'https://www.frenchie-bav.com/',
+          author: 'Louix',
+          createdAt: 'Dec 17',
+          votes: 2,
+          comments: [
+            { author: 'Jacob', text: 'Heard no reservations—should we queue around 18:15?', at: 'Dec 17' }
+          ]
+        },
+        {
+          id: 'd2',
+          title: 'Bar Brutal (Natural Wine in El Born, BCN)',
+          category: 'dining',
+          url: 'https://canete.bar/',
+          author: 'Jacob',
+          createdAt: 'Dec 17',
+          votes: 1,
+          comments: []
+        }
       ],
       expenses: [
         { id: 'e1', desc: 'TGV Paris → Barcelona deposit', amount: 178.00, paidBy: 'Louix' },
@@ -429,12 +525,21 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('trip_state_v2') || 'null') || DEFAULT_STATE;
-    const saveState = () => { localStorage.setItem('trip_state_v2', JSON.stringify(state)); };
+    let state = JSON.parse(localStorage.getItem('trip_state_v3') || 'null') || DEFAULT_STATE;
+    if (!state.ideaLogs) state.ideaLogs = DEFAULT_STATE.ideaLogs;
+    // Normalize any numeric ids from older saves to strings
+    state.items.forEach(i => { i.id = String(i.id); });
+    const saveState = () => { localStorage.setItem('trip_state_v3', JSON.stringify(state)); };
 
     // Time helpers
     function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
     function toHHMM(mins) { const h = Math.floor(mins / 60), m = mins % 60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; }
+    function formatDur(mins) {
+      const h = Math.floor(mins / 60), m = mins % 60;
+      if (h && m) return `${h}h${m}m`;
+      if (h) return `${h}h`;
+      return `${m}m`;
+    }
 
     // FX Converter
     async function fetchFX() {
@@ -487,6 +592,7 @@
         btn.className = `tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition ${active ? 'bg-white dark:bg-obsidian shadow-sm text-indigo-600 dark:text-indigo-400' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`;
       });
       document.getElementById('dayJumpBar').classList.toggle('hidden', tab !== 'itinerary');
+      document.getElementById('ideaDumpBar').classList.toggle('hidden', tab !== 'itinerary');
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
@@ -520,11 +626,18 @@
       });
     }
 
+    function catMeta(type) {
+      if (type === 'dining') return { icon: '🍷', label: 'Dining', cls: 'bg-orange-50 dark:bg-orange-950/55 border-orange-300 dark:border-orange-500/45' };
+      if (type === 'transit') return { icon: '🚄', label: 'Transit', cls: 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-500/45' };
+      return { icon: '🏛', label: 'Activity', cls: 'bg-emerald-50 dark:bg-emerald-950/45 border-emerald-300 dark:border-emerald-500/45' };
+    }
+
     // Render Everything
     function renderAll() {
       initModalSelects();
       renderJumpBar();
       renderCalendar();
+      renderIdeaLog();
       renderDashboard();
       renderExpenses();
       renderChecklists();
@@ -559,31 +672,33 @@
           const leftPct = item.colIdx * widthPct;
           const isSelected = selectedIds.has(item.id);
           const isIdea = item.status === 'idea';
-          const isTransit = item.type === 'transit';
-          const bgClass = isTransit
-            ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-500/40'
-            : isIdea
-              ? 'idea-card bg-amber-50 dark:bg-amber-950/55 border-amber-300 dark:border-amber-500/40'
-              : 'bg-white dark:bg-elevated border-emerald-300 dark:border-emerald-500/40';
+          const cm = catMeta(item.type);
+          const bgClass = isIdea
+            ? `idea-card ${cm.cls} border-dashed`
+            : `${cm.cls}`;
           const ringClass = isSelected ? 'ring-2 ring-indigo-500' : '';
           return `
-            <div draggable="true" data-id="${item.id}" ondragstart="handleDragStart(event,'${item.id}')"
+            <div draggable="true" data-id="${item.id}"
+              ondragstart="handleDragStart(event,'${item.id}')"
+              ondragend="handleDragEnd(event)"
               style="top:${top+2}px;height:${height}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);"
-              class="absolute rounded-xl border p-2 shadow-sm cursor-grab active:cursor-grabbing overflow-hidden text-[11px] leading-tight ${bgClass} ${ringClass}">
-              ${!isIdea && !isTransit ? '<span class="staple-mark"></span>' : ''}
+              class="event-card absolute rounded-xl border p-2 shadow-sm cursor-grab active:cursor-grabbing overflow-hidden text-[11px] leading-tight select-none pointer-events-auto ${bgClass} ${ringClass}">
+              ${!isIdea ? '<span class="staple-mark"></span>' : ''}
               <div class="flex items-start justify-between gap-1">
                 <label class="flex items-start gap-1.5 cursor-pointer flex-1 min-w-0" onclick="event.stopPropagation()">
                   <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelect('${item.id}')" class="mt-0.5 accent-indigo-600 rounded" />
-                  <span class="font-semibold truncate">${isIdea ? '📌 ' : isTransit ? '🚄 ' : ''}${item.title}</span>
+                  <span class="font-semibold truncate">${isIdea ? '📌 ' : ''}${cm.icon} ${item.title}</span>
                 </label>
-                <button onclick="event.stopPropagation();openItemModal('${item.id}')" class="text-slate-400 hover:text-indigo-400 shrink-0">✎</button>
+                <button onclick="event.stopPropagation();openItemModal('${item.id}')" class="text-slate-400 hover:text-indigo-400 shrink-0" title="Edit">✎</button>
               </div>
               <div class="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-600 dark:text-zinc-300 flex-wrap">
                 <span class="font-mono">${item.start}</span>
+                <span class="opacity-70">${formatDur(item.duration)}</span>
                 <span>€${Number(item.price||0).toFixed(0)}</span>
-                ${item.priceDesc ? `<span class="opacity-70 truncate max-w-[90px]">${item.priceDesc}</span>` : ''}
+                ${item.priceDesc ? `<span class="opacity-70 truncate max-w-[75px]">${item.priceDesc}</span>` : ''}
                 ${item.url ? `<a href="${item.url}" target="_blank" onclick="event.stopPropagation()" class="text-indigo-500 hover:underline">↗</a>` : ''}
               </div>
+              <div class="resize-handle" onmousedown="startResize(event,'${item.id}')" title="Drag bottom edge to resize duration"></div>
             </div>`;
         }).join('');
 
@@ -593,10 +708,10 @@
           slotsHtml += `
             <div class="time-slot relative border-b border-slate-200/70 dark:border-white/5 flex items-start justify-between px-1.5"
               style="height:${SLOT_HEIGHT}px"
-              ondragover="event.preventDefault();this.classList.add('drop-highlight')"
+              ondragover="handleSlotDragOver(event)"
               ondragleave="this.classList.remove('drop-highlight')"
               ondrop="handleDrop(event,${d.day},'${t}')">
-              <span class="text-[9px] text-slate-400 dark:text-zinc-500 font-mono mt-0.5 select-none">${m % 60 === 0 ? t : ''}</span>
+              <span class="text-[9px] text-slate-400 dark:text-zinc-500 font-mono mt-0.5 select-none pointer-events-none">${m % 60 === 0 ? t : ''}</span>
               <button onclick="openItemModal(null,${d.day},'${t}')" class="hover-add-btn text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white my-auto z-10">+</button>
             </div>`;
         }
@@ -633,10 +748,55 @@
             <div class="relative" style="height:${gridHeight}px">
               ${slotsHtml}
               <div class="absolute inset-0 left-9 pointer-events-none">
-                <div class="relative w-full h-full pointer-events-auto">
+                <div class="relative w-full h-full pointer-events-none">
                   ${cardsHtml}
                 </div>
               </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Idea Dump Log Rendering
+    function renderIdeaLog() {
+      document.getElementById('dumpCountBadge').textContent = state.ideaLogs.length;
+      document.querySelectorAll('.dump-filter').forEach(b => {
+        const active = b.dataset.df === dumpFilter;
+        b.className = `dump-filter px-2.5 py-1 rounded-lg ${active ? 'bg-white dark:bg-obsidian shadow-sm font-medium' : 'text-slate-500 dark:text-zinc-400'}`;
+      });
+      const list = document.getElementById('ideaLogList');
+      const filtered = state.ideaLogs.filter(x => dumpFilter === 'all' ? true : x.category === dumpFilter);
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic p-4 rounded-xl bg-white dark:bg-surface hairline">No ideas dumped in this category yet. Use the Idea Dump bar at the top to log one!</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(idea => {
+        const cm = catMeta(idea.category);
+        const commentsHtml = (idea.comments || []).map(c => `
+          <div class="text-[11px] bg-slate-100 dark:bg-elevated rounded-lg px-2 py-1">
+            <span class="font-semibold">${c.author}:</span> ${c.text}
+            <span class="text-[10px] opacity-50 ml-1">${c.at}</span>
+          </div>`).join('');
+        return `
+          <div class="p-3.5 rounded-2xl bg-white dark:bg-surface hairline space-y-2.5 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full ${cm.cls} border mb-1">${cm.icon} ${cm.label}</span>
+                <h3 class="text-xs font-semibold leading-snug">${idea.title}</h3>
+                <div class="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">Posted by ${idea.author} • ${idea.createdAt} ${idea.url ? `• <a href="${idea.url}" target="_blank" class="text-indigo-500 hover:underline">Link ↗</a>` : ''}</div>
+              </div>
+              <button onclick="deleteIdeaLog('${idea.id}')" class="text-slate-400 hover:text-red-400 text-xs shrink-0" title="Remove">✕</button>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button onclick="voteIdea('${idea.id}')" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-elevated hover:bg-amber-500/20 hairline">👍 ${idea.votes || 0}</button>
+              <button onclick="promoteIdea('${idea.id}')" class="px-2.5 py-0.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium ml-auto">+ Add to Itinerary</button>
+            </div>
+            <div class="space-y-1.5 pt-1 border-t border-slate-200/70 dark:border-white/5 mt-auto">
+              ${commentsHtml}
+              <form onsubmit="addIdeaComment(event,'${idea.id}')" class="flex gap-1.5">
+                <input name="comment" required placeholder="Reply as ${currentUser}..." class="flex-1 px-2 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+                <button type="submit" class="px-2 py-1 text-[11px] rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20">Reply</button>
+              </form>
             </div>
           </div>`;
       }).join('');
@@ -725,16 +885,130 @@
       document.getElementById('selHkd').textContent = `HK$${Math.round(total * fxRate)}`;
     }
 
-    // Global Handlers
-    window.handleDragStart = (e, id) => { dragItemId = id; e.dataTransfer.setData('text/plain', id); };
+    // Drag & Drop Handlers (fixed: slots receive drops reliably because overlay wrapper is pointer-events-none)
+    window.handleDragStart = (e, id) => {
+      if (resizingId) { e.preventDefault(); return; }
+      dragItemId = id;
+      e.dataTransfer.setData('text/plain', id);
+      e.dataTransfer.effectAllowed = 'move';
+      e.currentTarget.classList.add('dragging-card');
+    };
+    window.handleDragEnd = e => {
+      e.currentTarget.classList.remove('dragging-card');
+      document.querySelectorAll('.drop-highlight').forEach(el => el.classList.remove('drop-highlight'));
+      dragItemId = null;
+    };
+    window.handleSlotDragOver = e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('drop-highlight');
+    };
     window.handleDrop = (e, day, start) => {
       e.preventDefault();
       e.currentTarget.classList.remove('drop-highlight');
       const id = dragItemId || e.dataTransfer.getData('text/plain');
       const item = state.items.find(i => i.id === id);
-      if (item) { item.day = day; item.start = start; saveState(); renderAll(); }
+      if (item) {
+        item.day = day;
+        item.start = start;
+        // Clamp duration so card stays within grid bounds
+        const maxDur = END_HOUR * 60 - toMins(start);
+        if (item.duration > maxDur) item.duration = Math.max(30, maxDur);
+        saveState();
+        renderAll();
+      }
       dragItemId = null;
     };
+
+    // Resize Duration by dragging bottom edge
+    window.startResize = (e, id) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      resizingId = id;
+      resizeStartY = e.clientY;
+      resizeStartDur = item.duration;
+      const cardEl = document.querySelector(`[data-id="${id}"]`);
+      if (cardEl) { cardEl.setAttribute('draggable', 'false'); cardEl.classList.add('resizing'); }
+
+      const onMove = ev => {
+        if (!resizingId) return;
+        const deltaPx = ev.clientY - resizeStartY;
+        const deltaSlots = Math.round(deltaPx / SLOT_HEIGHT);
+        let newDur = resizeStartDur + deltaSlots * SLOT_MINUTES;
+        const maxDur = END_HOUR * 60 - toMins(item.start);
+        newDur = Math.max(30, Math.min(maxDur, newDur));
+        if (cardEl) {
+          cardEl.style.height = `${Math.max(36, (newDur / SLOT_MINUTES) * SLOT_HEIGHT - 4)}px`;
+        }
+        item.duration = newDur;
+      };
+      const onUp = () => {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        if (cardEl) { cardEl.setAttribute('draggable', 'true'); cardEl.classList.remove('resizing'); }
+        resizingId = null;
+        saveState();
+        renderAll();
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    };
+
+    // Idea Dump Handlers
+    document.getElementById('ideaDumpForm').onsubmit = e => {
+      e.preventDefault();
+      const title = document.getElementById('dumpTitle').value.trim();
+      if (!title) return;
+      const now = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      state.ideaLogs.unshift({
+        id: 'd' + Date.now(),
+        title,
+        category: document.getElementById('dumpCategory').value,
+        url: document.getElementById('dumpUrl').value.trim(),
+        author: currentUser,
+        createdAt: now,
+        votes: 1,
+        comments: []
+      });
+      e.target.reset();
+      saveState();
+      renderIdeaLog();
+    };
+    window.setDumpFilter = f => { dumpFilter = f; renderIdeaLog(); };
+    window.voteIdea = id => {
+      const idea = state.ideaLogs.find(x => x.id === id);
+      if (idea) { idea.votes = (idea.votes || 0) + 1; saveState(); renderIdeaLog(); }
+    };
+    window.deleteIdeaLog = id => {
+      state.ideaLogs = state.ideaLogs.filter(x => x.id !== id);
+      saveState();
+      renderIdeaLog();
+    };
+    window.addIdeaComment = (e, id) => {
+      e.preventDefault();
+      const idea = state.ideaLogs.find(x => x.id === id);
+      const text = e.target.comment.value.trim();
+      if (idea && text) {
+        if (!idea.comments) idea.comments = [];
+        const at = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        idea.comments.push({ author: currentUser, text, at });
+        saveState();
+        renderIdeaLog();
+      }
+    };
+    window.promoteIdea = id => {
+      const idea = state.ideaLogs.find(x => x.id === id);
+      if (!idea) return;
+      openItemModal(null, 1, '12:00');
+      document.getElementById('imTitle').value = idea.title;
+      document.getElementById('imType').value = idea.category;
+      document.getElementById('imUrl').value = idea.url || '';
+      document.getElementById('imStatus').value = 'planned';
+    };
+
+    // Other Global Handlers
     window.toggleSelect = id => { selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id); renderAll(); };
     window.clearSelection = () => { selectedIds.clear(); renderAll(); };
     window.setDayColor = (day, color) => { const d = state.days.find(x => x.day === day); if (d) { d.color = color; saveState(); renderCalendar(); } };
