@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head><script type='text/javascript' nonce='Da3enCo1A+FQWyWSiMrf6w==' src='https://contribution.usercontent.google.com/8zNyYJ6BZo1DDo-fjnDPobDbQcxGKFqySoy0rrCx1lvrNrF0sGhtSIcRVeHsqFRrLMZfCVtQQZhAB41PAee1L5vv3KfSdSq5HmmvHY3QXHst68JQ53zPjrqCEf0viACZ66u34mQK8OV_xYpenWsGohrl7PQs1xZBedyamcZfJ1iwOknWdKckpPlsgkbDCevNGygIew_WwUYqtp9mhA_juA3dM9VuTzAgEm3xEVLaqzkoDVda2OBINXv44EtJmiinfPoXwfNrLRX7PPzrTFcuKMFtnwqg6GRGJ4eZWzMaCrJcax38fAAC0_Z-5qP2iKcS8O88Ii9291G5jlFizC16RgXZwFdjP5deeyG6o4_I2jRZ5eewdiovgEdD6ZnXk4vFMa0QqIpbR65TdgC4TXAk0fEf8v_NR-8kxAfXDWTLnDbm1fr_nBlLoWWxgbuLY8muN2AH6PIfOAU7Lpm-SrskQ1bXC8cPxakUXFdrRpX0s-uh3dwYkCWrRRv7IW6vd6o9r360QYiFXGRyHmWb8kitYGaDZIPqKgQxntinXfihURAUQU_zS3o-ff-0RRGM-Wnog9zTlunpNlRccgn3PopLR5V8AZwFvW_TeKA8Vr34ZYbpW9s2_LSBflwBeYSvnDffcsRisPK6d9z3tvvb2GrrIdqQx3T7JBmJ_sNUKPFESEUlYT7kWJnd7uDioQMs-rXDfJW6gi0OLWn7GlVZ0g'></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Europe Trip • Paris &amp; Barcelona</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111115',
+            elevated: '#18181f',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .hairline { border: 1px solid rgba(255,255,255,0.08); }
+    html:not(.dark) .hairline { border: 1px solid rgba(15,23,42,0.09); }
+    .idea-card {
+      transform: rotate(-0.6deg);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .idea-card:hover { transform: rotate(0deg) translateY(-1px); }
+    .staple-mark {
+      position: absolute;
+      top: 7px;
+      right: 10px;
+      width: 14px;
+      height: 5px;
+      border-top: 2px solid #94a3b8;
+      border-left: 2px solid #94a3b8;
+      border-right: 2px solid #94a3b8;
+      border-radius: 2px 2px 0 0;
+      opacity: 0.7;
+    }
+    .slot-grid::-webkit-scrollbar { height: 8px; width: 8px; }
+    .slot-grid::-webkit-scrollbar-track { background: transparent; }
+    .slot-grid::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 999px; }
+    .drop-highlight { background: rgba(99,102,241,0.16) !important; outline: 1px dashed rgba(99,102,241,0.7); }
+    .hover-add-btn { opacity: 0; transition: opacity 0.15s ease; }
+    .time-slot:hover .hover-add-btn { opacity: 1; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen transition-colors duration-200">
+
+  <!-- TOP UTILITY BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-obsidian/85 border-b border-slate-200 dark:border-white/10">
+    <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4 flex-wrap">
+        <div>
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight flex items-center gap-2">
+            <span>2027 EUROPE TRIP</span>
+            <span class="text-xs font-normal text-slate-500 dark:text-zinc-400">Paris &amp; Barcelona • 3–11 Apr 2027</span>
+          </h1>
+        </div>
+        <nav class="flex items-center gap-1 bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline" id="navTabs">
+          <button data-tab="dashboard" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Dashboard</button>
+          <button data-tab="itinerary" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Itinerary</button>
+          <button data-tab="expenses" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Expenses</button>
+          <button data-tab="checklists" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Checklists</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- EUR <-> HKD Live Converter -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated hairline text-xs">
+          <span class="font-medium text-slate-500 dark:text-zinc-400">€</span>
+          <input id="fxEur" type="number" step="0.01" value="1.00" class="w-16 bg-transparent outline-none font-medium tabular-nums" />
+          <span class="text-slate-400">↔</span>
+          <span class="font-medium text-slate-500 dark:text-zinc-400">HK$</span>
+          <input id="fxHkd" type="number" step="0.01" value="8.42" class="w-16 bg-transparent outline-none font-medium tabular-nums" />
+          <span id="fxMeta" class="hidden sm:inline text-[10px] text-emerald-600 dark:text-emerald-400 ml-1" title="Live ECB/Frankfurter FX rate">FX</span>
+        </div>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2 rounded-xl bg-slate-100 dark:bg-elevated hairline text-xs hover:bg-slate-200 dark:hover:bg-white/10 transition" title="Toggle light/dark mode">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <!-- Identity Switcher / Auth -->
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-elevated hairline text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <select id="userSelect" class="bg-transparent outline-none font-medium cursor-pointer">
+            <option value="Louix">Louix</option>
+            <option value="Jacob">Jacob</option>
+          </select>
+          <button id="authBtn" class="hidden text-[11px] px-2 py-0.5 rounded-md bg-indigo-600 text-white hover:bg-indigo-500">Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick-Access Day 1-9 Bar (Itinerary Only) -->
+    <div id="dayJumpBar" class="border-t border-slate-200/70 dark:border-white/5 px-4 py-1.5 max-w-[1600px] mx-auto flex items-center gap-1.5 overflow-x-auto">
+      <span class="text-[11px] text-slate-500 dark:text-zinc-400 mr-1 shrink-0">Jump to Day:</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-[1600px] mx-auto px-4 py-4 pb-24">
+
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-red-50 dark:bg-red-950/25 border border-red-200 dark:border-red-500/30">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">Pending / Action Needed</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+          </div>
+          <div id="dashPendingCount" class="text-3xl font-bold tabular-nums text-red-700 dark:text-red-300">0</div>
+          <p id="dashPendingDetail" class="text-xs text-red-600/80 dark:text-red-300/70 mt-1">Ideas, unbooked transit &amp; open tasks</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-500/30">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Done / Confirmed</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          </div>
+          <div id="dashDoneCount" class="text-3xl font-bold tabular-nums text-emerald-700 dark:text-emerald-300">0</div>
+          <p id="dashDoneDetail" class="text-xs text-emerald-600/80 dark:text-emerald-300/70 mt-1">Planned/paid items &amp; completed tasks</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Trip Budget &amp; Readiness</span>
+            <span id="dashReadinessPct" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">0%</span>
+          </div>
+          <div id="dashTotalEur" class="text-2xl font-bold tabular-nums">€0.00</div>
+          <div id="dashTotalHkd" class="text-xs text-slate-500 dark:text-zinc-400 mb-3">~HK$0</div>
+          <div class="w-full h-2.5 rounded-full bg-red-200 dark:bg-red-950 overflow-hidden">
+            <div id="dashProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline">
+        <h2 class="text-sm font-semibold mb-3">Quick Overview by Day</h2>
+        <div id="dashDaySummary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ITINERARY TAB -->
+    <section id="tab-itinerary" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-500/30">📌 Idea (Memo Note)</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-500/30">✓ Planned / Paid (Stapled)</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border border-indigo-300/60 dark:border-indigo-500/30">🚄 Transit</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openItemModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition">+ Add Item</button>
+          <span class="text-slate-500 dark:text-zinc-400 hidden sm:inline">Drag cards up/down or across days • Hover any slot to insert</span>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Calendar -->
+      <div id="calendarBoard" class="slot-grid flex gap-4 overflow-x-auto pb-4 items-start snap-x"></div>
+    </section>
+
+    <!-- EXPENSES TAB -->
+    <section id="tab-expenses" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline">
+          <div class="text-xs text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Total Logged</div>
+          <div id="expTotalEur" class="text-2xl font-bold mt-1 tabular-nums">€0.00</div>
+          <div id="expTotalHkd" class="text-xs text-slate-500 dark:text-zinc-400">~HK$0</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline">
+          <div class="text-xs text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Louix vs Jacob (50/50 Split)</div>
+          <div id="expBalance" class="text-lg font-semibold mt-1 text-emerald-600 dark:text-emerald-400">All settled up</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline flex items-center">
+          <form id="expForm" class="w-full space-y-2">
+            <div class="flex gap-2">
+              <input id="expDesc" required placeholder="Expense description..." class="flex-1 px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+              <input id="expAmount" required type="number" step="0.01" placeholder="€" class="w-20 px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+            </div>
+            <div class="flex gap-2">
+              <select id="expPaidBy" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none">
+                <option value="Louix">Paid by Louix</option>
+                <option value="Jacob">Paid by Jacob</option>
+              </select>
+              <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">Add</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-surface hairline overflow-hidden">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-slate-100 dark:bg-elevated text-slate-500 dark:text-zinc-400 uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-2.5">Description</th>
+              <th class="px-4 py-2.5">Paid By</th>
+              <th class="px-4 py-2.5 text-right">EUR</th>
+              <th class="px-4 py-2.5 text-right">HKD</th>
+              <th class="px-4 py-2.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="expTableBody" class="divide-y divide-slate-200 dark:divide-white/5"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHECKLISTS TAB -->
+    <section id="tab-checklists" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <form id="taskForm" class="flex flex-wrap gap-2 flex-1 max-w-xl">
+          <input id="taskLabel" required placeholder="Add a pre-trip task or packing item..." class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl bg-white dark:bg-surface hairline outline-none" />
+          <select id="taskCategory" class="px-3 py-2 text-xs rounded-xl bg-white dark:bg-surface hairline outline-none">
+            <option value="todo">Pre-Trip To-Do</option>
+            <option value="packing">Packing List</option>
+          </select>
+          <select id="taskAssignee" class="px-3 py-2 text-xs rounded-xl bg-white dark:bg-surface hairline outline-none">
+            <option value="Both">Both</option>
+            <option value="Louix">Louix</option>
+            <option value="Jacob">Jacob</option>
+          </select>
+          <button type="submit" class="px-4 py-2 text-xs font-medium rounded-xl bg-indigo-600 text-white hover:bg-indigo-500">Add</button>
+        </form>
+        <div class="flex items-center gap-1 text-xs bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline">
+          <button onclick="setTaskFilter('all')" class="task-filter px-2.5 py-1 rounded-lg" data-f="all">All</button>
+          <button onclick="setTaskFilter('pending')" class="task-filter px-2.5 py-1 rounded-lg" data-f="pending">Pending</button>
+          <button onclick="setTaskFilter('done')" class="task-filter px-2.5 py-1 rounded-lg" data-f="done">Done</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-white dark:bg-surface hairline space-y-2">
+          <h3 class="text-sm font-semibold mb-2">Pre-Trip To-Dos</h3>
+          <div id="todoList" class="space-y-2"></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-surface hairline space-y-2">
+          <h3 class="text-sm font-semibold mb-2">Packing List</h3>
+          <div id="packingList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING SELECTED BUDGET ACCUMULATOR -->
+  <div id="budgetDock" class="hidden fixed bottom-4 right-4 z-50 backdrop-blur-lg bg-white/90 dark:bg-elevated/95 hairline shadow-2xl rounded-2xl px-4 py-3 flex items-center gap-4 text-xs">
+    <div>
+      <div class="text-slate-500 dark:text-zinc-400">Selected Estimate (<span id="selCount">0</span> items)</div>
+      <div class="font-bold text-sm tabular-nums"><span id="selEur">€0.00</span> <span class="font-normal text-slate-500 dark:text-zinc-400">(~<span id="selHkd">HK$0</span>)</span></div>
+    </div>
+    <button onclick="clearSelection()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 font-medium">Clear</button>
+  </div>
+
+  <!-- HOTEL DETAILS MODAL -->
+  <div id="hotelModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-surface hairline p-5 space-y-3 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="hmColorDot" class="inline-block w-2.5 h-2.5 rounded-full mr-1.5"></span>
+          <h3 id="hmName" class="inline text-base font-semibold"></h3>
+        </div>
+        <button onclick="closeModal('hotelModal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <div class="text-xs space-y-1.5 text-slate-600 dark:text-zinc-300">
+        <div><strong>Address:</strong> <span id="hmAddress"></span></div>
+        <div><strong>Check-in / out:</strong> <span id="hmTimes"></span></div>
+        <div><strong>Confirmation #:</strong> <span id="hmConf" class="font-mono"></span></div>
+        <div><strong>Price:</strong> <span id="hmPrice"></span></div>
+        <div><strong>Notes:</strong> <span id="hmNotes"></span></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <a id="hmMapLink" target="_blank" class="px-3 py-1.5 text-xs rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">Open Google Maps</a>
+        <button onclick="closeModal('hotelModal')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-200 dark:bg-white/10">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM ADD/EDIT MODAL -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="itemForm" class="w-full max-w-md rounded-2xl bg-white dark:bg-surface hairline p-5 space-y-3 shadow-2xl text-xs">
+      <div class="flex items-center justify-between">
+        <h3 id="itemModalTitle" class="text-sm font-semibold">Add Itinerary Item</h3>
+        <button type="button" onclick="closeModal('itemModal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <input type="hidden" id="imId" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Day</label>
+          <select id="imDay" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></select>
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Type</label>
+          <select id="imType" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline">
+            <option value="activity">Activity / Dining</option>
+            <option value="transit">Transit</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-slate-500 mb-1">Title</label>
+        <input id="imTitle" required class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Start</label>
+          <select id="imStart" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></select>
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Duration</label>
+          <select id="imDur" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline">
+            <option value="30">30m</option>
+            <option value="60" selected>1h</option>
+            <option value="90">1h 30m</option>
+            <option value="120">2h</option>
+            <option value="180">3h</option>
+            <option value="240">4h</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Status</label>
+          <select id="imStatus" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline">
+            <option value="idea">Idea</option>
+            <option value="planned">Planned</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Price (€)</label>
+          <input id="imPrice" type="number" step="0.01" value="0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Price Description</label>
+          <input id="imPriceDesc" placeholder="e.g. per person" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-slate-500 mb-1">Reference Link (optional)</label>
+        <input id="imUrl" type="url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+      </div>
+      <div>
+        <label class="block text-slate-500 mb-1">Notes</label>
+        <textarea id="imNotes" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></textarea>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" id="imDeleteBtn" class="hidden px-3 py-1.5 rounded-lg text-red-500 hover:bg-red-500/10">Delete</button>
+        <div class="flex gap-2 ml-auto">
+          <button type="button" onclick="closeModal('itemModal')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10">Cancel</button>
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- FIREBASE CONFIG & APP SCRIPT -->
+  <script type="module">
+    // =========================================================================
+    // 1. PASTE YOUR FIREBASE CONFIG BELOW (Project Settings -> 2027 Europe Trip)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const START_HOUR = 8;
+    const END_HOUR = 23;
+    const SLOT_MINUTES = 30;
+    const SLOT_HEIGHT = 42;
+    const SWATCHES = ['#3b82f6', '#0d9488', '#6366f1', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6'];
+
+    let fxRate = 8.42;
+    let selectedIds = new Set();
+    let taskFilter = 'all';
+    let currentUser = localStorage.getItem('trip_user') || 'Louix';
+    let dragItemId = null;
+
+    // Default Hotels
+    const HOTELS = {
+      paris: { id: 'paris', name: 'Hôtel Saint-Germain', color: '#6366f1', address: '12 Rue Saint-Germain, 75006 Paris', times: 'Check-in 15:00 / Check-out 11:00', conf: 'TBD-PAR-2027', price: '€185/night (4 nights)', notes: 'Walkable to Seine, Le Bon Marché & Saint-Germain wine bars.', map: 'https://maps.google.com/?q=Saint-Germain-des-Pres+Paris' },
+      bcn: { id: 'bcn', name: 'Eixample Wine Boutique Hotel', color: '#0d9488', address: 'Carrer de València, Eixample, Barcelona', times: 'Check-in 15:00 / Check-out 11:00', conf: 'TBD-BCN-2027', price: '€165/night (4 nights)', notes: 'Near Passeig de Gràcia and tapas bars.', map: 'https://maps.google.com/?q=Eixample+Barcelona' }
+    };
+
+    const DEFAULT_STATE = {
+      days: [
+        { day: 1, date: 'Sat, Apr 3', title: 'Arrive Paris', color: '#3b82f6', photo: '', hotels: ['paris'] },
+        { day: 2, date: 'Sun, Apr 4', title: 'Paris Icons & Wine', color: '#6366f1', photo: '', hotels: ['paris'] },
+        { day: 3, date: 'Mon, Apr 5', title: 'Champagne / Reims Day Trip', color: '#8b5cf6', photo: '', hotels: ['paris'] },
+        { day: 4, date: 'Tue, Apr 6', title: 'Louvre, Marais & Ramen', color: '#ec4899', photo: '', hotels: ['paris'] },
+        { day: 5, date: 'Wed, Apr 7', title: 'TGV Paris → Barcelona', color: '#0d9488', photo: '', hotels: ['paris', 'bcn'] },
+        { day: 6, date: 'Thu, Apr 8', title: 'Gaudí & Tapas', color: '#10b981', photo: '', hotels: ['bcn'] },
+        { day: 7, date: 'Fri, Apr 9', title: 'Montserrat & Cava', color: '#f59e0b', photo: '', hotels: ['bcn'] },
+        { day: 8, date: 'Sat, Apr 10', title: 'Gothic Quarter & Seafood', color: '#0ea5e9', photo: '', hotels: ['bcn'] },
+        { day: 9, date: 'Sun, Apr 11', title: 'Depart Barcelona → HK', color: '#64748b', photo: '', hotels: ['bcn'] }
+      ],
+      items: [
+        { id: 'i1', day: 1, type: 'transit', title: 'CDG → Saint-Germain (RER B)', start: '10:00', duration: 60, status: 'planned', price: 13.00, priceDesc: 'per person', url: 'https://www.ratp.fr/', notes: 'Direct train to Saint-Michel' },
+        { id: 'i2', day: 1, type: 'activity', title: 'Lunch at Kodawari Ramen (Tsukiji)', start: '12:30', duration: 60, status: 'idea', price: 24.00, priceDesc: 'per person est.', url: 'https://www.kodawari-ramen.com/', notes: 'Fish broth ramen, arrive early' },
+        { id: 'i3', day: 1, type: 'activity', title: 'Seine River Walk & Wine Bar (La Buvette)', start: '17:30', duration: 90, status: 'idea', price: 32.00, priceDesc: 'per person', url: '', notes: 'Natural wines & small plates' },
+        { id: 'i4', day: 2, type: 'activity', title: 'Eiffel Tower Summit', start: '09:30', duration: 90, status: 'planned', price: 35.30, priceDesc: 'per person', url: 'https://www.toureiffel.paris/', notes: 'Book 60 days in advance' },
+        { id: 'i5', day: 2, type: 'activity', title: 'Bistrot Paul Bert (Classic French)', start: '19:30', duration: 120, status: 'idea', price: 65.00, priceDesc: 'per person est.', url: '', notes: 'Reserve by phone for steak frites & Burgundy' },
+        { id: 'i6', day: 3, type: 'transit', title: 'TGV Paris Est → Reims', start: '08:30', duration: 60, status: 'idea', price: 28.00, priceDesc: 'per person advance', url: 'https://www.sncf-connect.com/', notes: '45-min high-speed ride' },
+        { id: 'i7', day: 3, type: 'activity', title: 'Champagne House Cellar Tasting', start: '10:30', duration: 120, status: 'idea', price: 45.00, priceDesc: 'per person', url: '', notes: 'Taittinger or Veuve Clicquot caves' },
+        { id: 4, day: 4, type: 'activity', title: 'Louvre Museum', start: '09:00', duration: 150, status: 'planned', price: 22.00, priceDesc: 'per person', url: 'https://www.louvre.fr/', notes: 'Enter via Carrousel du Louvre' },
+        { id: 'i9', day: 4, type: 'activity', title: 'Caves Legrand Wine Tasting', start: '16:30', duration: 90, status: 'idea', price: 50.00, priceDesc: 'per person', url: 'https://www.caves-legrand.com/', notes: 'Historic wine shop in Galerie Vivienne' },
+        { id: 'i10', day: 5, type: 'transit', title: 'TGV INOUI Paris Gare de Lyon → Barcelona Sants', start: '09:30', duration: 390, status: 'planned', price: 89.00, priceDesc: 'per person', url: 'https://www.sncf-connect.com/', notes: 'Scenic 6.5h rail journey' },
+        { id: 'i11', day: 6, type: 'activity', title: 'Sagrada Família Guided Entry', start: '09:30', duration: 90, status: 'planned', price: 30.00, priceDesc: 'per person', url: 'https://sagradafamilia.org/', notes: 'Morning light through stained glass' },
+        { id: 'i12', day: 6, type: 'activity', title: 'El Xampanyet (Cava & Tapas)', start: '19:00', duration: 90, status: 'idea', price: 35.00, priceDesc: 'per person est.', url: '', notes: 'House cava & anchovies in El Born' },
+        { id: 'i13', day: 7, type: 'activity', title: 'Penedès Cava Winery Tour', start: '10:30', duration: 180, status: 'idea', price: 55.00, priceDesc: 'per person', url: '', notes: 'Optional half-day near Montserrat' },
+        { id: 'i14', day: 8, type: 'activity', title: 'La Boqueria Market Seafood & Jamón', start: '11:00', duration: 90, status: 'idea', price: 28.00, priceDesc: 'per person est.', url: '', notes: 'El Quim de la Boqueria counter' },
+        { id: 'i15', day: 9, type: 'transit', title: 'Barcelona City → BCN Airport (Aerobús)', start: '11:00', duration: 60, status: 'planned', price: 7.25, priceDesc: 'per person', url: 'https://www.aerobusbarcelona.es/', notes: 'Flight back to HK' }
+      ],
+      expenses: [
+        { id: 'e1', desc: 'TGV Paris → Barcelona deposit', amount: 178.00, paidBy: 'Louix' },
+        { id: 'e2', desc: 'Eiffel Tower Summit tickets', amount: 70.60, paidBy: 'Jacob' }
+      ],
+      tasks: [
+        { id: 't1', label: 'Book Sagrada Família timed tickets', category: 'todo', assignee: 'Jacob', done: false },
+        { id: 't2', label: 'Reserve Bistrot Paul Bert dinner', category: 'todo', assignee: 'Louix', done: false },
+        { id: 't3', label: 'Buy Europe eSIM', category: 'todo', assignee: 'Both', done: true },
+        { id: 't4', label: 'EU Type C/E power adapter', category: 'packing', assignee: 'Both', done: false },
+        { id: 't5', label: 'Wine bottle protector sleeves', category: 'packing', assignee: 'Louix', done: true }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem('trip_state_v2') || 'null') || DEFAULT_STATE;
+    const saveState = () => { localStorage.setItem('trip_state_v2', JSON.stringify(state)); };
+
+    // Time helpers
+    function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+    function toHHMM(mins) { const h = Math.floor(mins / 60), m = mins % 60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; }
+
+    // FX Converter
+    async function fetchFX() {
+      try {
+        const res = await fetch('https://api.frankfurter.app/latest?from=EUR&to=HKD');
+        const data = await res.json();
+        if (data?.rates?.HKD) {
+          fxRate = data.rates.HKD;
+          localStorage.setItem('fx_eur_hkd', String(fxRate));
+          document.getElementById('fxHkd').value = (Number(document.getElementById('fxEur').value) * fxRate).toFixed(2);
+          document.getElementById('fxMeta').textContent = `1€=${fxRate.toFixed(2)}`;
+          renderAll();
+        }
+      } catch {
+        const cached = Number(localStorage.getItem('fx_eur_hkd'));
+        if (cached) fxRate = cached;
+        document.getElementById('fxMeta').textContent = `~${fxRate.toFixed(2)}`;
+      }
+    }
+    document.getElementById('fxEur').addEventListener('input', e => {
+      document.getElementById('fxHkd').value = ((Number(e.target.value) || 0) * fxRate).toFixed(2);
+    });
+    document.getElementById('fxHkd').addEventListener('input', e => {
+      document.getElementById('fxEur').value = ((Number(e.target.value) || 0) / fxRate).toFixed(2);
+    });
+
+    // Theme Toggle
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('trip_theme') === 'light') htmlEl.classList.remove('dark');
+    const syncThemeIcon = () => document.getElementById('themeIcon').textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙';
+    syncThemeIcon();
+    document.getElementById('themeToggle').onclick = () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('trip_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      syncThemeIcon();
+    };
+
+    // User Switcher
+    const userSel = document.getElementById('userSelect');
+    userSel.value = currentUser;
+    userSel.onchange = e => { currentUser = e.target.value; localStorage.setItem('trip_user', currentUser); };
+
+    // Tabs
+    function switchTab(tab) {
+      ['dashboard','itinerary','expenses','checklists'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition ${active ? 'bg-white dark:bg-obsidian shadow-sm text-indigo-600 dark:text-indigo-400' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`;
+      });
+      document.getElementById('dayJumpBar').classList.toggle('hidden', tab !== 'itinerary');
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    // Populate modal dropdowns
+    function initModalSelects() {
+      const imDay = document.getElementById('imDay');
+      imDay.innerHTML = state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join('');
+      const imStart = document.getElementById('imStart');
+      let opts = '';
+      for (let m = START_HOUR * 60; m < END_HOUR * 60; m += SLOT_MINUTES) {
+        const t = toHHMM(m);
+        opts += `<option value="${t}">${t}</option>`;
+      }
+      imStart.innerHTML = opts;
+    }
+
+    // Overlap layout helper
+    function layoutItems(dayItems) {
+      const sorted = [...dayItems].sort((a, b) => toMins(a.start) - toMins(b.start) || b.duration - a.duration);
+      const cols = [];
+      return sorted.map(item => {
+        const s = toMins(item.start), e = s + item.duration;
+        let colIdx = cols.findIndex(endTime => endTime <= s);
+        if (colIdx === -1) { colIdx = cols.length; cols.push(e); }
+        else { cols[colIdx] = e; }
+        return { ...item, colIdx, s, e };
+      }).map((item, _, arr) => {
+        const overlapping = arr.filter(o => o.s < item.e && o.e > item.s);
+        const totalCols = Math.max(...overlapping.map(o => o.colIdx)) + 1;
+        return { ...item, totalCols };
+      });
+    }
+
+    // Render Everything
+    function renderAll() {
+      initModalSelects();
+      renderJumpBar();
+      renderCalendar();
+      renderDashboard();
+      renderExpenses();
+      renderChecklists();
+      renderSelectionDock();
+    }
+
+    function renderJumpBar() {
+      const bar = document.getElementById('dayJumpBar');
+      bar.innerHTML = `<span class="text-[11px] text-slate-500 dark:text-zinc-400 mr-1 shrink-0">Jump to Day:</span>` +
+        state.days.map(d => `<button onclick="document.getElementById('day-col-${d.day}').scrollIntoView({behavior:'smooth',inline:'start'})" class="px-2.5 py-0.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-elevated hover:bg-indigo-600 hover:text-white hairline transition shrink-0">${d.day}</button>`).join('');
+    }
+
+    function renderCalendar() {
+      const board = document.getElementById('calendarBoard');
+      const totalSlots = ((END_HOUR - START_HOUR) * 60) / SLOT_MINUTES;
+      const gridHeight = totalSlots * SLOT_HEIGHT;
+
+      board.innerHTML = state.days.map(d => {
+        const dayItems = state.items.filter(i => i.day === d.day);
+        const dayBudget = dayItems.reduce((sum, i) => sum + (Number(i.price) || 0), 0);
+        const hotelPills = d.hotels.map(hid => {
+          const h = HOTELS[hid];
+          if (!h) return '';
+          return `<button onclick="openHotelModal('${hid}')" class="px-2 py-0.5 rounded-md text-[11px] font-medium text-white truncate max-w-[140px] hover:opacity-90" style="background:${h.color}">${h.name}</button>`;
+        }).join('<span class="text-xs text-slate-400 mx-1">→</span>');
+
+        const laidOut = layoutItems(dayItems);
+        const cardsHtml = laidOut.map(item => {
+          const top = ((item.s - START_HOUR * 60) / SLOT_MINUTES) * SLOT_HEIGHT;
+          const height = Math.max(36, (item.duration / SLOT_MINUTES) * SLOT_HEIGHT - 4);
+          const widthPct = 100 / item.totalCols;
+          const leftPct = item.colIdx * widthPct;
+          const isSelected = selectedIds.has(item.id);
+          const isIdea = item.status === 'idea';
+          const isTransit = item.type === 'transit';
+          const bgClass = isTransit
+            ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-500/40'
+            : isIdea
+              ? 'idea-card bg-amber-50 dark:bg-amber-950/55 border-amber-300 dark:border-amber-500/40'
+              : 'bg-white dark:bg-elevated border-emerald-300 dark:border-emerald-500/40';
+          const ringClass = isSelected ? 'ring-2 ring-indigo-500' : '';
+          return `
+            <div draggable="true" data-id="${item.id}" ondragstart="handleDragStart(event,'${item.id}')"
+              style="top:${top+2}px;height:${height}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);"
+              class="absolute rounded-xl border p-2 shadow-sm cursor-grab active:cursor-grabbing overflow-hidden text-[11px] leading-tight ${bgClass} ${ringClass}">
+              ${!isIdea && !isTransit ? '<span class="staple-mark"></span>' : ''}
+              <div class="flex items-start justify-between gap-1">
+                <label class="flex items-start gap-1.5 cursor-pointer flex-1 min-w-0" onclick="event.stopPropagation()">
+                  <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelect('${item.id}')" class="mt-0.5 accent-indigo-600 rounded" />
+                  <span class="font-semibold truncate">${isIdea ? '📌 ' : isTransit ? '🚄 ' : ''}${item.title}</span>
+                </label>
+                <button onclick="event.stopPropagation();openItemModal('${item.id}')" class="text-slate-400 hover:text-indigo-400 shrink-0">✎</button>
+              </div>
+              <div class="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-600 dark:text-zinc-300 flex-wrap">
+                <span class="font-mono">${item.start}</span>
+                <span>€${Number(item.price||0).toFixed(0)}</span>
+                ${item.priceDesc ? `<span class="opacity-70 truncate max-w-[90px]">${item.priceDesc}</span>` : ''}
+                ${item.url ? `<a href="${item.url}" target="_blank" onclick="event.stopPropagation()" class="text-indigo-500 hover:underline">↗</a>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+
+        let slotsHtml = '';
+        for (let m = START_HOUR * 60; m < END_HOUR * 60; m += SLOT_MINUTES) {
+          const t = toHHMM(m);
+          slotsHtml += `
+            <div class="time-slot relative border-b border-slate-200/70 dark:border-white/5 flex items-start justify-between px-1.5"
+              style="height:${SLOT_HEIGHT}px"
+              ondragover="event.preventDefault();this.classList.add('drop-highlight')"
+              ondragleave="this.classList.remove('drop-highlight')"
+              ondrop="handleDrop(event,${d.day},'${t}')">
+              <span class="text-[9px] text-slate-400 dark:text-zinc-500 font-mono mt-0.5 select-none">${m % 60 === 0 ? t : ''}</span>
+              <button onclick="openItemModal(null,${d.day},'${t}')" class="hover-add-btn text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white my-auto z-10">+</button>
+            </div>`;
+        }
+
+        const headerBg = d.photo
+          ? `background: linear-gradient(to bottom, rgba(9,9,11,0.35), rgba(9,9,11,0.85)), url('${d.photo}') center/cover;`
+          : `background: linear-gradient(135deg, ${d.color}, ${d.color}cc);`;
+
+        return `
+          <div id="day-col-${d.day}" class="w-[310px] shrink-0 snap-start rounded-2xl bg-white dark:bg-surface hairline overflow-hidden shadow-sm">
+            <!-- Header -->
+            <div class="p-3 text-white space-y-1.5" style="${headerBg}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-semibold text-sm">Day ${d.day}: ${d.title}</div>
+                <button onclick="setDayPhoto(${d.day})" class="text-[10px] px-2 py-0.5 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm shrink-0">+ Photo</button>
+              </div>
+              <div class="flex items-center justify-between text-[11px] opacity-90">
+                <span>${d.date}</span>
+                <div class="flex items-center gap-1">
+                  ${SWATCHES.slice(0,5).map(c => `<button onclick="setDayColor(${d.day},'${c}')" class="w-2.5 h-2.5 rounded-full border border-white/50" style="background:${c}"></button>`).join('')}
+                </div>
+              </div>
+            </div>
+            <!-- Day Budget -->
+            <div class="px-3 py-1.5 border-b border-slate-200 dark:border-white/5 flex items-center justify-between text-[11px] bg-slate-50 dark:bg-elevated/60">
+              <span class="text-slate-500 dark:text-zinc-400">Day Budget</span>
+              <span class="font-semibold tabular-nums">€${dayBudget.toFixed(2)} <span class="font-normal text-slate-400">(~HK$${Math.round(dayBudget * fxRate)})</span></span>
+            </div>
+            <!-- Hotel Banner -->
+            <div class="px-3 py-1.5 border-b border-slate-200 dark:border-white/5 flex items-center gap-1 overflow-x-auto">
+              ${hotelPills}
+            </div>
+            <!-- 30-min Slot Grid -->
+            <div class="relative" style="height:${gridHeight}px">
+              ${slotsHtml}
+              <div class="absolute inset-0 left-9 pointer-events-none">
+                <div class="relative w-full h-full pointer-events-auto">
+                  ${cardsHtml}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderDashboard() {
+      const pendingItems = state.items.filter(i => i.status === 'idea').length + state.tasks.filter(t => !t.done).length;
+      const doneItems = state.items.filter(i => i.status !== 'idea').length + state.tasks.filter(t => t.done).length;
+      const total = pendingItems + doneItems || 1;
+      const pct = Math.round((doneItems / total) * 100);
+      const totalEur = state.items.reduce((s, i) => s + (Number(i.price) || 0), 0);
+
+      document.getElementById('dashPendingCount').textContent = pendingItems;
+      document.getElementById('dashDoneCount').textContent = doneItems;
+      document.getElementById('dashReadinessPct').textContent = `${pct}%`;
+      document.getElementById('dashProgressBar').style.width = `${pct}%`;
+      document.getElementById('dashTotalEur').textContent = `€${totalEur.toFixed(2)}`;
+      document.getElementById('dashTotalHkd').textContent = `~HK$${Math.round(totalEur * fxRate).toLocaleString()}`;
+
+      document.getElementById('dashDaySummary').innerHTML = state.days.map(d => {
+        const items = state.items.filter(i => i.day === d.day);
+        const ideas = items.filter(i => i.status === 'idea').length;
+        const confirmed = items.length - ideas;
+        const sum = items.reduce((s, i) => s + (Number(i.price) || 0), 0);
+        return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-elevated hairline text-xs flex items-center justify-between">
+          <div><div class="font-semibold">Day ${d.day}: ${d.title}</div><div class="text-[11px] text-slate-500 dark:text-zinc-400">${d.date} • €${sum.toFixed(0)}</div></div>
+          <div class="flex gap-1.5 text-[10px]">
+            <span class="px-1.5 py-0.5 rounded bg-red-500/15 text-red-600 dark:text-red-400">${ideas} idea</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${confirmed} ok</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderExpenses() {
+      const total = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
+      const louixPaid = state.expenses.filter(e => e.paidBy === 'Louix').reduce((s, e) => s + Number(e.amount), 0);
+      const jacobPaid = state.expenses.filter(e => e.paidBy === 'Jacob').reduce((s, e) => s + Number(e.amount), 0);
+      const diff = (louixPaid - jacobPaid) / 2;
+
+      document.getElementById('expTotalEur').textContent = `€${total.toFixed(2)}`;
+      document.getElementById('expTotalHkd').textContent = `~HK$${Math.round(total * fxRate).toLocaleString()}`;
+      document.getElementById('expBalance').textContent =
+        Math.abs(diff) < 0.01 ? 'All settled up' :
+        diff > 0 ? `Jacob owes Louix €${diff.toFixed(2)} (~HK$${Math.round(diff * fxRate)})` :
+                   `Louix owes Jacob €${Math.abs(diff).toFixed(2)} (~HK$${Math.round(Math.abs(diff) * fxRate)})`;
+
+      document.getElementById('expTableBody').innerHTML = state.expenses.map(e => `
+        <tr>
+          <td class="px-4 py-2.5 font-medium">${e.desc}</td>
+          <td class="px-4 py-2.5">${e.paidBy}</td>
+          <td class="px-4 py-2.5 text-right tabular-nums">€${Number(e.amount).toFixed(2)}</td>
+          <td class="px-4 py-2.5 text-right tabular-nums text-slate-500 dark:text-zinc-400">HK$${Math.round(e.amount * fxRate)}</td>
+          <td class="px-4 py-2.5 text-right"><button onclick="deleteExpense('${e.id}')" class="text-red-500 hover:underline">Remove</button></td>
+        </tr>`).join('');
+    }
+
+    function renderChecklists() {
+      document.querySelectorAll('.task-filter').forEach(b => {
+        const active = b.dataset.f === taskFilter;
+        b.className = `task-filter px-2.5 py-1 rounded-lg ${active ? 'bg-white dark:bg-obsidian shadow-sm font-medium' : 'text-slate-500 dark:text-zinc-400'}`;
+      });
+      const filtered = state.tasks.filter(t => taskFilter === 'all' ? true : taskFilter === 'done' ? t.done : !t.done);
+      const renderList = (cat, elId) => {
+        document.getElementById(elId).innerHTML = filtered.filter(t => t.category === cat).map(t => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${t.done ? 'bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-500/30' : 'bg-red-50/50 dark:bg-red-950/15 border-red-200 dark:border-red-500/30'}">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1 text-xs">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-emerald-600 rounded" />
+              <span class="${t.done ? 'line-through opacity-60' : 'font-medium'}">${t.label}</span>
+            </label>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-white/10">${t.assignee}</span>
+            <button onclick="deleteTask('${t.id}')" class="text-xs text-slate-400 hover:text-red-400">✕</button>
+          </div>`).join('') || '<div class="text-xs text-slate-400 italic">No items.</div>';
+      };
+      renderList('todo', 'todoList');
+      renderList('packing', 'packingList');
+    }
+
+    function renderSelectionDock() {
+      const dock = document.getElementById('budgetDock');
+      if (selectedIds.size === 0) { dock.classList.add('hidden'); return; }
+      dock.classList.remove('hidden');
+      const total = state.items.filter(i => selectedIds.has(i.id)).reduce((s, i) => s + (Number(i.price) || 0), 0);
+      document.getElementById('selCount').textContent = selectedIds.size;
+      document.getElementById('selEur').textContent = `€${total.toFixed(2)}`;
+      document.getElementById('selHkd').textContent = `HK$${Math.round(total * fxRate)}`;
+    }
+
+    // Global Handlers
+    window.handleDragStart = (e, id) => { dragItemId = id; e.dataTransfer.setData('text/plain', id); };
+    window.handleDrop = (e, day, start) => {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-highlight');
+      const id = dragItemId || e.dataTransfer.getData('text/plain');
+      const item = state.items.find(i => i.id === id);
+      if (item) { item.day = day; item.start = start; saveState(); renderAll(); }
+      dragItemId = null;
+    };
+    window.toggleSelect = id => { selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id); renderAll(); };
+    window.clearSelection = () => { selectedIds.clear(); renderAll(); };
+    window.setDayColor = (day, color) => { const d = state.days.find(x => x.day === day); if (d) { d.color = color; saveState(); renderCalendar(); } };
+    window.setDayPhoto = day => {
+      const d = state.days.find(x => x.day === day);
+      if (!d) return;
+      const url = prompt('Paste an image URL for this day header (leave blank to clear):', d.photo || '');
+      if (url !== null) { d.photo = url.trim(); saveState(); renderCalendar(); }
+    };
+    window.openHotelModal = hid => {
+      const h = HOTELS[hid]; if (!h) return;
+      document.getElementById('hmColorDot').style.background = h.color;
+      document.getElementById('hmName').textContent = h.name;
+      document.getElementById('hmAddress').textContent = h.address;
+      document.getElementById('hmTimes').textContent = h.times;
+      document.getElementById('hmConf').textContent = h.conf;
+      document.getElementById('hmPrice').textContent = h.price;
+      document.getElementById('hmNotes').textContent = h.notes;
+      document.getElementById('hmMapLink').href = h.map;
+      document.getElementById('hotelModal').classList.remove('hidden');
+    };
+    window.closeModal = id => document.getElementById(id).classList.add('hidden');
+    window.openItemModal = (id = null, day = 1, start = '10:00') => {
+      const form = document.getElementById('itemForm'); form.reset();
+      const delBtn = document.getElementById('imDeleteBtn');
+      if (id) {
+        const item = state.items.find(i => i.id === id);
+        if (!item) return;
+        document.getElementById('itemModalTitle').textContent = 'Edit Item';
+        document.getElementById('imId').value = item.id;
+        document.getElementById('imDay').value = item.day;
+        document.getElementById('imType').value = item.type;
+        document.getElementById('imTitle').value = item.title;
+        document.getElementById('imStart').value = item.start;
+        document.getElementById('imDur').value = item.duration;
+        document.getElementById('imStatus').value = item.status;
+        document.getElementById('imPrice').value = item.price;
+        document.getElementById('imPriceDesc').value = item.priceDesc || '';
+        document.getElementById('imUrl').value = item.url || '';
+        document.getElementById('imNotes').value = item.notes || '';
+        delBtn.classList.remove('hidden');
+        delBtn.onclick = () => { state.items = state.items.filter(x => x.id !== id); selectedIds.delete(id); saveState(); closeModal('itemModal'); renderAll(); };
+      } else {
+        document.getElementById('itemModalTitle').textContent = 'Add Itinerary Item';
+        document.getElementById('imId').value = '';
+        document.getElementById('imDay').value = day;
+        document.getElementById('imStart').value = start;
+        delBtn.classList.add('hidden');
+      }
+      document.getElementById('itemModal').classList.remove('hidden');
+    };
+    document.getElementById('itemForm').onsubmit = e => {
+      e.preventDefault();
+      const id = document.getElementById('imId').value || 'i' + Date.now();
+      const obj = {
+        id,
+        day: Number(document.getElementById('imDay').value),
+        type: document.getElementById('imType').value,
+        title: document.getElementById('imTitle').value.trim(),
+        start: document.getElementById('imStart').value,
+        duration: Number(document.getElementById('imDur').value),
+        status: document.getElementById('imStatus').value,
+        price: Number(document.getElementById('imPrice').value) || 0,
+        priceDesc: document.getElementById('imPriceDesc').value.trim(),
+        url: document.getElementById('imUrl').value.trim(),
+        notes: document.getElementById('imNotes').value.trim()
+      };
+      const idx = state.items.findIndex(x => x.id === id);
+      if (idx >= 0) state.items[idx] = obj; else state.items.push(obj);
+      saveState(); closeModal('itemModal'); renderAll();
+    };
+    document.getElementById('expForm').onsubmit = e => {
+      e.preventDefault();
+      state.expenses.push({ id: 'e' + Date.now(), desc: document.getElementById('expDesc').value.trim(), amount: Number(document.getElementById('expAmount').value), paidBy: document.getElementById('expPaidBy').value });
+      e.target.reset(); saveState(); renderExpenses();
+    };
+    window.deleteExpense = id => { state.expenses = state.expenses.filter(x => x.id !== id); saveState(); renderExpenses(); };
+    document.getElementById('taskForm').onsubmit = e => {
+      e.preventDefault();
+      state.tasks.push({ id: 't' + Date.now(), label: document.getElementById('taskLabel').value.trim(), category: document.getElementById('taskCategory').value, assignee: document.getElementById('taskAssignee').value, done: false });
+      document.getElementById('taskLabel').value = ''; saveState(); renderAll();
+    };
+    window.toggleTask = id => { const t = state.tasks.find(x => x.id === id); if (t) { t.done = !t.done; saveState(); renderAll(); } };
+    window.deleteTask = id => { state.tasks = state.tasks.filter(x => x.id !== id); saveState(); renderAll(); };
+    window.setTaskFilter = f => { taskFilter = f; renderChecklists(); };
+
+    // Init
+    switchTab('itinerary');
+    renderAll();
+    fetchFX();
+  </script>
+</body>
+</html>
