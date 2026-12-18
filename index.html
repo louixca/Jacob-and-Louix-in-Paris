@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head><script type='text/javascript' nonce='6h4lufBQnR8THT945NbSlw==' src='https://contribution.usercontent.google.com/GOdPUM3Sysd54Nr5fVSgksiacJXv0dRUbSKtoE-DWLsA9ne3JtqFxKKJ0IDXJSw4Af43HDJLLdFvOfi-qTy0ykONuS1VzQSfHQOfdkaSuplchXxQOl4GDfq3DrqqZG6WKHdBJw1FK1frSA6jQFKlfG0sjTlvuSuWjtyZZ7aV6S4mJxn4SJmJIMYNw7RTo65hhXUDmytYpCopAbNVj_d-FYXZGQIBdy-YcbIwFg4i88TBIVnxG9CbtOa5zHNyTtnCUTuGlORwDWdtxJSzCtMGQ8gBBTBl1lXojYViStqpB8JCeodSUoNKRVYDqRJXK977eFGtZ-kP69BZ7vX211MKqtkzUJvU9wbp1PC-Zuy4YCVh6YebCGwJv5NRukajoLavg_4PaYwWv-poIHeXHg8Brz7D8M2QP5xosO-59Rh2CEB04qL6PU9zKeSd_Dn0uWphyeWTIuFoVXYDUKEAA6sVuU7O2piQVJB9L_6zF7wlQn6LsdPVGevAV0YNl4GLGyGqmxxqO6TH6d4JapG0eoj4fs0lVf1ud8x-KKBouU558jLGdkuU3HoaeAlXc8Kxzc7NBi6xQcMGAVHxzCWvZJlgp4eMbZw4G8mhw6Q00xtQ9R_XlF70UCA_iL-7uVNvoeXM4pggOvnCJEaPdMOs13_diuiKKS3lkozsYQkIPluqURZheAMU8VZaw1mF68qn3kWyWs7fisrWKtEIg0-Tww'></script>
+<head><script type='text/javascript' nonce='MqMGIvAT+jftoi3hXoGn2g==' src='https://contribution.usercontent.google.com/BCDsTz8XQ1jpSbF0ED54mPxqiyzTvjI5ckymCYSfqEzpLFCKX03nDSa_xXBuzk-PMo-mYAVNIxPt-KcR9_xshzpqaVVUqkyUEdUue7vpU7Bo1I0cLS5-7TgLSG33xm0tWCbYiTd-wOirds7UAuL2wMDT6xK6A0rTi4Fk00RsR5IvYpIp2kuvnH9qyu7wKaGdQmFBYt7bEId14-1DQmXgxDs9j1DIrZ4dGQzNGGiXRULbidWP_nwfcpxKkt1RkS3NUPpOu_riAKoOtJjbRhIrxAgfyXrYjE4VoqYSgoDpqvyL_84MoM6ftg0GU-UmvMtLA-mh3Qd4z9IV67Ff2rK0KF84N3queCIuPB5MHPDtFWSrtvRJK-Pu5h-y2CckudwzsrNb2UEXWcvllpIMigti6yFB8f2eZAJmBgsgWWayddn4ISOU2FqaZSoS-Frvsu67iEXkSfoh9jTvb_8xn8BlF5aLO6DshjY2nBzNVfG31N2J8YglsUFxRHTAil-zgEz8Re6aaJ9_FGjkHqPOD76d0Wmv-3NQFnaKn_ilT-7maruj4Q8AAnhPr0Mg2C0RCuKSypNPd9-6zO7VlsfZawPm97goF4gXE58g9Ao43FrNRdlSewo676yrNVJbxvWQOkxgM6N0fOt6bRDn1thhHCdkFpgjrgFUuXZiek3JTZ7Aw-1PEw-jjhL4bSbJa5kRpIa45s8eoISZpHDoLhjUXg'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Europe Trip • Paris &amp; Barcelona</title>
@@ -77,11 +77,16 @@
     .time-slot:hover .hover-add-btn { opacity: 1; }
     .dragging-card { opacity: 0.45; }
     .leaflet-container { font-family: inherit; z-index: 10; }
+    @media print {
+      header, #budgetDock, #authGate, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      #printArea { display: block !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen transition-colors duration-200">
 
-  <!-- AUTH OVERLAY (shown when not signed into Firebase) -->
+  <!-- AUTH OVERLAY -->
   <div id="authGate" class="hidden fixed inset-0 z-[100] bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="w-full max-w-sm rounded-2xl bg-surface hairline p-6 text-center space-y-4 shadow-2xl">
       <div class="text-3xl">✈️</div>
@@ -106,16 +111,22 @@
             <span class="text-xs font-normal text-slate-500 dark:text-zinc-400">Paris &amp; Barcelona • 3–11 Apr 2027</span>
           </h1>
         </div>
-        <nav class="flex items-center gap-1 bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline" id="navTabs">
+        <nav class="flex items-center gap-1 bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline flex-wrap" id="navTabs">
           <button data-tab="dashboard" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Dashboard</button>
           <button data-tab="itinerary" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Itinerary</button>
           <button data-tab="map" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Map</button>
+          <button data-tab="wine" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">🍷 Wine Log</button>
           <button data-tab="expenses" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Expenses</button>
           <button data-tab="checklists" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Checklists</button>
         </nav>
       </div>
 
-      <div class="flex items-center gap-2.5 flex-wrap">
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Export / Print Summary -->
+        <button onclick="openExportModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated hairline text-[11px] font-medium hover:bg-indigo-600 hover:text-white transition" title="Export or Print Trip Summary">
+          📄 Export
+        </button>
+
         <!-- Cloud Sync Status Pill -->
         <div id="syncStatus" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated hairline text-[11px] font-medium text-slate-500 dark:text-zinc-400">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
@@ -221,11 +232,11 @@
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-500/30">🏛 Activity</span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-500/15 text-orange-800 dark:text-orange-300 border border-orange-300/60 dark:border-orange-500/30">🍷 Dining</span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border border-indigo-300/60 dark:border-indigo-500/30">🚄 Transit</span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-500/30">📌 Idea Status</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-500/30">⚠️ Tight Buffer</span>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="openItemModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium transition">+ Add Item</button>
-          <span class="text-slate-500 dark:text-zinc-400 hidden sm:inline">Drag cards to move • Drag bottom edge to resize duration</span>
+          <span class="text-slate-500 dark:text-zinc-400 hidden sm:inline">Drag cards to move • Drag bottom edge to resize</span>
         </div>
       </div>
 
@@ -250,15 +261,22 @@
       </div>
     </section>
 
-    <!-- LIVE MAP TAB -->
+    <!-- LIVE MAP TAB (Day-by-Day Layer + Route Polyline) -->
     <section id="tab-map" class="hidden space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button onclick="focusMapCity('paris')" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 transition">Paris (10 km)</button>
           <button onclick="focusMapCity('barcelona')" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-teal-600 text-white hover:bg-teal-500 transition">Barcelona (10 km)</button>
+          <select id="mapDayFilter" onchange="renderMapPins()" class="px-2.5 py-1.5 text-xs font-medium rounded-xl bg-white dark:bg-surface hairline outline-none">
+            <option value="all">All Days</option>
+          </select>
+          <label class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-zinc-300 ml-1 cursor-pointer">
+            <input type="checkbox" id="toggleRoute" checked onchange="renderMapPins()" class="accent-indigo-600 rounded" />
+            Route line
+          </label>
           <label class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-zinc-300 ml-1 cursor-pointer">
             <input type="checkbox" id="toggleRadius" checked onchange="renderMapPins()" class="accent-indigo-600 rounded" />
-            Show 10 km circle
+            10 km circle
           </label>
         </div>
         <form id="mapSearchForm" class="flex items-center gap-1.5 flex-1 max-w-md">
@@ -266,7 +284,7 @@
           <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-800 dark:bg-white/15 text-white hover:opacity-90">Search &amp; Pin</button>
         </form>
       </div>
-      <div id="mapStatus" class="text-[11px] text-slate-500 dark:text-zinc-400">Click anywhere on the map to drop a custom pin, or search above. Powered by OpenStreetMap (free, no API key required).</div>
+      <div id="mapStatus" class="text-[11px] text-slate-500 dark:text-zinc-400">Filter by day to see chronological route lines. Click anywhere on the map to drop a pin, or use 📍 One-Click Pin inside any itinerary item.</div>
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
         <div class="lg:col-span-3 rounded-2xl overflow-hidden hairline bg-white dark:bg-surface h-[520px]" id="tripMap"></div>
         <div class="rounded-2xl bg-white dark:bg-surface hairline p-3 flex flex-col max-h-[520px]">
@@ -279,7 +297,47 @@
       </div>
     </section>
 
-    <!-- EXPENSES TAB -->
+    <!-- DEDICATED WINE LOG TAB (Option A) -->
+    <section id="tab-wine" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-500/30">
+          <div class="text-xs text-rose-600 dark:text-rose-400 uppercase tracking-wider font-semibold">Wines Logged</div>
+          <div id="wineStatCount" class="text-2xl font-bold mt-1 tabular-nums">0</div>
+          <div id="wineStatBuyAgain" class="text-xs text-rose-600/80 dark:text-rose-300/70">0 marked Buy / Drink Again</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-surface hairline">
+          <div class="text-xs text-slate-500 dark:text-zinc-400 uppercase tracking-wider font-semibold">Average Rating</div>
+          <div id="wineStatAvg" class="text-2xl font-bold mt-1 tabular-nums">—</div>
+          <div class="text-xs text-slate-500 dark:text-zinc-400">Combined Louix &amp; Jacob</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-surface hairline flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-slate-500 dark:text-zinc-400 uppercase tracking-wider font-semibold">Top Bottle</div>
+            <div id="wineStatTop" class="text-sm font-semibold mt-1 truncate max-w-[200px]">—</div>
+          </div>
+          <button onclick="openWineModal()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium shrink-0">+ Log Wine</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="setWineFilter('all')" class="wine-filter px-2.5 py-1 rounded-lg hairline" data-wf="all">All</button>
+          <button onclick="setWineFilter('Sparkling')" class="wine-filter px-2.5 py-1 rounded-lg hairline" data-wf="Sparkling">Sparkling</button>
+          <button onclick="setWineFilter('White')" class="wine-filter px-2.5 py-1 rounded-lg hairline" data-wf="White">White</button>
+          <button onclick="setWineFilter('Red')" class="wine-filter px-2.5 py-1 rounded-lg hairline" data-wf="Red">Red</button>
+          <button onclick="setWineFilter('Orange')" class="wine-filter px-2.5 py-1 rounded-lg hairline" data-wf="Orange">Orange</button>
+          <button onclick="setWineFilter('buy')" class="wine-filter px-2.5 py-1 rounded-lg hairline" data-wf="buy">★ Drink Again</button>
+        </div>
+        <select id="wineSort" onchange="renderWineLog()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-surface hairline outline-none">
+          <option value="day">Sort by Day</option>
+          <option value="rating">Sort by Highest Rated</option>
+        </select>
+      </div>
+
+      <div id="wineLogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- EXPENSES TAB (Split Rules Beyond 50/50) -->
     <section id="tab-expenses" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline">
@@ -288,7 +346,7 @@
           <div id="expTotalHkd" class="text-xs text-slate-500 dark:text-zinc-400">~HK$0</div>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline">
-          <div class="text-xs text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Louix vs Jacob (50/50 Split)</div>
+          <div class="text-xs text-slate-500 dark:text-zinc-400 uppercase tracking-wider">Net Balance (Louix vs Jacob)</div>
           <div id="expBalance" class="text-lg font-semibold mt-1 text-emerald-600 dark:text-emerald-400">All settled up</div>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-surface hairline flex items-center">
@@ -298,9 +356,14 @@
               <input id="expAmount" required type="number" step="0.01" placeholder="€" class="w-20 px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
             </div>
             <div class="flex gap-2">
-              <select id="expPaidBy" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none">
+              <select id="expPaidBy" class="flex-1 px-2 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none">
                 <option value="Louix">Paid by Louix</option>
                 <option value="Jacob">Paid by Jacob</option>
+              </select>
+              <select id="expSplit" class="flex-1 px-2 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none">
+                <option value="50/50">50/50 Split</option>
+                <option value="louix100">Louix covers 100%</option>
+                <option value="jacob100">Jacob covers 100%</option>
               </select>
               <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">Add</button>
             </div>
@@ -314,6 +377,7 @@
             <tr>
               <th class="px-4 py-2.5">Description</th>
               <th class="px-4 py-2.5">Paid By</th>
+              <th class="px-4 py-2.5">Split Rule</th>
               <th class="px-4 py-2.5 text-right">EUR</th>
               <th class="px-4 py-2.5 text-right">HKD</th>
               <th class="px-4 py-2.5 text-right">Action</th>
@@ -466,8 +530,11 @@
         <label class="block text-slate-500 mb-1">Notes</label>
         <textarea id="imNotes" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></textarea>
       </div>
-      <div class="flex items-center justify-between pt-2">
-        <button type="button" id="imDeleteBtn" class="hidden px-3 py-1.5 rounded-lg text-red-500 hover:bg-red-500/10">Delete</button>
+      <div class="flex items-center justify-between pt-2 gap-2 flex-wrap">
+        <div class="flex items-center gap-2">
+          <button type="button" id="imDeleteBtn" class="hidden px-2.5 py-1.5 rounded-lg text-red-500 hover:bg-red-500/10">Delete</button>
+          <button type="button" id="imPinBtn" onclick="oneClickPinFromModal()" class="px-2.5 py-1.5 rounded-lg bg-teal-600/15 text-teal-600 dark:text-teal-400 hover:bg-teal-600/25 font-medium">📍 Pin to Map</button>
+        </div>
         <div class="flex gap-2 ml-auto">
           <button type="button" onclick="closeModal('itemModal')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10">Cancel</button>
           <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">Save</button>
@@ -476,7 +543,126 @@
     </form>
   </div>
 
-  <!-- LIGHTBOX FOR COMMENT IMAGES -->
+  <!-- WINE ADD/EDIT MODAL -->
+  <div id="wineModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="wineForm" class="w-full max-w-md rounded-2xl bg-white dark:bg-surface hairline p-5 space-y-3 shadow-2xl text-xs max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="wineModalTitle" class="text-sm font-semibold">🍷 Log Wine</h3>
+        <button type="button" onclick="closeModal('wineModal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <input type="hidden" id="wmId" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Day</label>
+          <select id="wmDay" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></select>
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Style</label>
+          <select id="wmStyle" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline">
+            <option value="Sparkling">Sparkling / Champagne / Cava</option>
+            <option value="White">White</option>
+            <option value="Rosé">Rosé</option>
+            <option value="Orange">Orange / Skin-Contact</option>
+            <option value="Red">Red</option>
+            <option value="Fortified">Fortified / Sweet</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-slate-500 mb-1">Wine Name &amp; Producer</label>
+        <input id="wmName" required placeholder="e.g. Gramona Imperial Corpinnat Brut" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Vintage</label>
+          <input id="wmVintage" placeholder="e.g. 2019" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Region</label>
+          <input id="wmRegion" placeholder="e.g. Penedès" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Price (€)</label>
+          <input id="wmPrice" type="number" step="0.01" value="0" class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Meal / Restaurant</label>
+          <input id="wmMeal" placeholder="e.g. El Xampanyet" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Format</label>
+          <select id="wmFormat" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline">
+            <option value="Bottle">Bottle</option>
+            <option value="Glass">Glass</option>
+            <option value="Flight">Flight / Tasting</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-slate-500 mb-1">Louix's Rating (1–5 ★)</label>
+          <input id="wmRateLouix" type="number" min="0" max="5" step="0.5" placeholder="e.g. 4.5" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Jacob's Rating (1–5 ★)</label>
+          <input id="wmRateJacob" type="number" min="0" max="5" step="0.5" placeholder="e.g. 4.0" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-slate-500 mb-1">Tasting Notes &amp; Pairing Comments</label>
+        <textarea id="wmNotes" rows="2" placeholder="Crisp, mineral, brioche... paired great with anchovies" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-elevated hairline"></textarea>
+      </div>
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <label class="flex items-center gap-2 cursor-pointer font-medium text-amber-600 dark:text-amber-400">
+          <input type="checkbox" id="wmBuyAgain" class="accent-amber-500 w-4 h-4 rounded" />
+          ★ Drink Again / Buy a Bottle?
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-zinc-400">
+          <input type="checkbox" id="wmLogExp" class="accent-indigo-600 rounded" />
+          Also add to Expenses
+        </label>
+      </div>
+      <div>
+        <label class="block text-slate-500 mb-1">Label Photo (paste Ctrl+V in box or upload)</label>
+        <div class="flex items-center gap-2">
+          <input id="wmPhotoPaste" onpaste="handleWinePhotoPaste(event)" placeholder="Click & Ctrl+V screenshot..." class="flex-1 px-2 py-1 rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+          <label class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-white/10 cursor-pointer shrink-0">📎 Upload<input type="file" accept="image/*" class="hidden" onchange="handleWinePhotoFile(event)" /></label>
+        </div>
+        <div id="wmPhotoPreview" class="mt-2"></div>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <button type="button" id="wmDeleteBtn" class="hidden px-3 py-1.5 rounded-lg text-red-500 hover:bg-red-500/10">Delete</button>
+        <div class="flex gap-2 ml-auto">
+          <button type="button" onclick="closeModal('wineModal')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10">Cancel</button>
+          <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-500">Save Wine</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- EXPORT / PRINT SUMMARY MODAL -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-surface hairline p-5 space-y-3 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold">📄 Trip Export &amp; Print Summary</h3>
+        <button onclick="closeModal('exportModal')" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-zinc-400">Includes your 9-day itinerary, hotels, expenses summary, and Wine Log tasting notes.</p>
+      <textarea id="exportText" readonly class="w-full flex-1 min-h-[280px] p-3 text-xs font-mono rounded-xl bg-slate-100 dark:bg-elevated hairline outline-none"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="copyExportText()" class="px-3 py-1.5 text-xs rounded-lg bg-slate-200 dark:bg-white/10 hover:opacity-90 font-medium">Copy Markdown</button>
+        <button onclick="downloadExportMd()" class="px-3 py-1.5 text-xs rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 font-medium">Download .md</button>
+        <button onclick="printSummary()" class="px-3 py-1.5 text-xs rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 font-medium">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN PRINT AREA -->
+  <div id="printArea" class="hidden p-8 text-black bg-white max-w-3xl mx-auto"></div>
+
+  <!-- LIGHTBOX -->
   <div id="imgLightbox" class="hidden fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
     <img id="imgLightboxSrc" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl" src="" alt="Preview" />
   </div>
@@ -512,20 +698,24 @@
       paris: { name: 'Paris', coords: [48.8566, 2.3522], color: '#6366f1' },
       barcelona: { name: 'Barcelona', coords: [41.3874, 2.1686], color: '#0d9488' }
     };
+    const DAY_ROUTE_COLORS = ['#3b82f6','#6366f1','#8b5cf6','#ec4899','#0d9488','#10b981','#f59e0b','#0ea5e9','#64748b'];
 
     let fxRate = 8.42;
     let selectedIds = new Set();
     let taskFilter = 'all';
     let dumpFilter = 'all';
+    let wineFilter = 'all';
     let currentUser = localStorage.getItem('trip_user') || 'Louix';
     let dragItemId = null;
     let pendingCommentImages = {};
+    let pendingWinePhoto = '';
     let resizingId = null;
     let resizeStartY = 0;
     let resizeStartDur = 60;
     let mapInstance = null;
     let pinLayer = null;
     let radiusLayer = null;
+    let routeLayer = null;
     let unsubscribeTrip = null;
     let isCloudReady = false;
 
@@ -568,14 +758,17 @@
         { id: 'd2', title: 'Bar Brutal (Natural Wine in El Born, BCN)', category: 'dining', url: 'https://canete.bar/', author: 'Jacob', createdAt: 'Dec 17', votes: 1, comments: [] }
       ],
       mapPins: [
-        { id: 'p1', name: 'Eiffel Tower', city: 'paris', lat: 48.8584, lng: 2.2945, note: 'Day 2 morning' },
-        { id: 'p2', name: 'Louvre Museum', city: 'paris', lat: 48.8606, lng: 2.3376, note: 'Day 4 morning' },
-        { id: 'p3', name: 'Sagrada Família', city: 'barcelona', lat: 41.4036, lng: 2.1744, note: 'Day 6 morning' },
-        { id: 'p4', name: 'El Xampanyet', city: 'barcelona', lat: 41.3849, lng: 2.1816, note: 'Cava & tapas' }
+        { id: 'p1', name: 'Eiffel Tower', city: 'paris', day: 2, time: '09:30', lat: 48.8584, lng: 2.2945, note: 'Day 2 morning' },
+        { id: 'p2', name: 'Louvre Museum', city: 'paris', day: 4, time: '09:00', lat: 48.8606, lng: 2.3376, note: 'Day 4 morning' },
+        { id: 'p3', name: 'Sagrada Família', city: 'barcelona', day: 6, time: '09:30', lat: 41.4036, lng: 2.1744, note: 'Day 6 morning' },
+        { id: 'p4', name: 'El Xampanyet', city: 'barcelona', day: 6, time: '19:00', lat: 41.3849, lng: 2.1816, note: 'Cava & tapas' }
+      ],
+      wines: [
+        { id: 'w1', day: 3, style: 'Sparkling', name: 'Sample: Taittinger Brut Réserve', vintage: 'NV', region: 'Champagne', meal: 'Reims Cellar Tasting', format: 'Glass', price: 18, rateLouix: 4.5, rateJacob: 4, notes: 'Toasty brioche, green apple, crisp finish. Replace once tasted!', buyAgain: true, photo: '' }
       ],
       expenses: [
-        { id: 'e1', desc: 'TGV Paris → Barcelona deposit', amount: 178.00, paidBy: 'Louix' },
-        { id: 'e2', desc: 'Eiffel Tower Summit tickets', amount: 70.60, paidBy: 'Jacob' }
+        { id: 'e1', desc: 'TGV Paris → Barcelona deposit', amount: 178.00, paidBy: 'Louix', split: '50/50' },
+        { id: 'e2', desc: 'Eiffel Tower Summit tickets', amount: 70.60, paidBy: 'Jacob', split: '50/50' }
       ],
       tasks: [
         { id: 't1', label: 'Book Sagrada Família timed tickets', category: 'todo', assignee: 'Jacob', done: false },
@@ -586,7 +779,6 @@
       ]
     };
 
-    // Recover from any older localStorage keys automatically so nothing is lost
     function loadInitialLocalState() {
       const candidates = [PERMANENT_STORAGE_KEY, 'trip_state_v4', 'trip_state_v3', 'trip_state_v2'];
       for (const k of candidates) {
@@ -609,7 +801,8 @@
         comments: (idea.comments || []).map((c, idx) => ({ ...c, id: c.id || `c_${idea.id}_${idx}` }))
       }));
       s.mapPins = s.mapPins || structuredClone(DEFAULT_STATE.mapPins);
-      s.expenses = s.expenses || [];
+      s.wines = s.wines || structuredClone(DEFAULT_STATE.wines);
+      s.expenses = (s.expenses || []).map(e => ({ ...e, split: e.split || '50/50' }));
       s.tasks = s.tasks || [];
       return s;
     }
@@ -641,9 +834,8 @@
     document.getElementById('googleSignInBtn').onclick = async () => {
       const errBox = document.getElementById('authError');
       errBox.classList.add('hidden');
-      try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-      } catch (err) {
+      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+      catch (err) {
         errBox.textContent = err.message || 'Sign-in failed.';
         errBox.classList.remove('hidden');
       }
@@ -674,7 +866,6 @@
           setSyncBadge('Synced', 'bg-emerald-500');
           renderAll();
         } else {
-          // First time connecting to Firestore: upload local/recovered state cleanly
           saveState();
           renderAll();
         }
@@ -689,7 +880,7 @@
     });
 
     // Helpers
-    function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
+    function toMins(hhmm) { const [h, m] = (hhmm || '00:00').split(':').map(Number); return h * 60 + m; }
     function toHHMM(mins) { const h = Math.floor(mins / 60), m = mins % 60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; }
     function formatDur(mins) {
       const h = Math.floor(mins / 60), m = mins % 60;
@@ -759,7 +950,7 @@
 
     // Tabs
     function switchTab(tab) {
-      ['dashboard','itinerary','map','expenses','checklists'].forEach(t => {
+      ['dashboard','itinerary','map','wine','expenses','checklists'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -776,7 +967,14 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
     function initModalSelects() {
-      document.getElementById('imDay').innerHTML = state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join('');
+      const dayOpts = state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join('');
+      document.getElementById('imDay').innerHTML = dayOpts;
+      document.getElementById('wmDay').innerHTML = dayOpts;
+      const mapDayFilter = document.getElementById('mapDayFilter');
+      const prevVal = mapDayFilter.value || 'all';
+      mapDayFilter.innerHTML = `<option value="all">All Days</option>` + state.days.map(d => `<option value="${d.day}">Day ${d.day}: ${d.title}</option>`).join('');
+      mapDayFilter.value = prevVal;
+
       let opts = '';
       for (let m = START_HOUR * 60; m < END_HOUR * 60; m += SLOT_MINUTES) {
         const t = toHHMM(m);
@@ -788,12 +986,15 @@
     function layoutItems(dayItems) {
       const sorted = [...dayItems].sort((a, b) => toMins(a.start) - toMins(b.start) || b.duration - a.duration);
       const cols = [];
-      return sorted.map(item => {
+      return sorted.map((item, idx) => {
         const s = toMins(item.start), e = s + item.duration;
+        // Detect Transit Buffer Warning (zero gap from previous item)
+        const prev = sorted[idx - 1];
+        const tightBuffer = prev && (s - (toMins(prev.start) + prev.duration)) === 0;
         let colIdx = cols.findIndex(endTime => endTime <= s);
         if (colIdx === -1) { colIdx = cols.length; cols.push(e); }
         else { cols[colIdx] = e; }
-        return { ...item, colIdx, s, e };
+        return { ...item, colIdx, s, e, tightBuffer };
       }).map((item, _, arr) => {
         const overlapping = arr.filter(o => o.s < item.e && o.e > item.s);
         const totalCols = Math.max(...overlapping.map(o => o.colIdx)) + 1;
@@ -812,6 +1013,7 @@
       renderJumpBar();
       renderCalendar();
       renderIdeaLog();
+      renderWineLog();
       renderDashboard();
       renderExpenses();
       renderChecklists();
@@ -868,7 +1070,7 @@
                 <span class="font-mono">${item.start}</span>
                 <span class="opacity-70">${formatDur(item.duration)}</span>
                 <span>€${Number(item.price||0).toFixed(0)}</span>
-                ${item.priceDesc ? `<span class="opacity-70 truncate max-w-[75px]">${item.priceDesc}</span>` : ''}
+                ${item.tightBuffer ? `<span class="text-amber-500 font-semibold" title="0-min buffer from previous event">⚠️ Tight</span>` : ''}
                 ${item.url ? `<a href="${item.url}" target="_blank" onclick="event.stopPropagation()" class="text-indigo-500 hover:underline">↗</a>` : ''}
               </div>
               <div class="resize-handle" onmousedown="startResize(event,'${item.id}')" title="Drag bottom edge to resize duration"></div>
@@ -926,6 +1128,7 @@
       }).join('');
     }
 
+    // Idea Dump Log
     function renderIdeaLog() {
       document.getElementById('dumpCountBadge').textContent = state.ideaLogs.length;
       document.querySelectorAll('.dump-filter').forEach(b => {
@@ -935,7 +1138,7 @@
       const list = document.getElementById('ideaLogList');
       const filtered = state.ideaLogs.filter(x => dumpFilter === 'all' ? true : x.category === dumpFilter);
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic p-4 rounded-xl bg-white dark:bg-surface hairline">No ideas dumped in this category yet. Use the Idea Dump bar at the top to log one!</div>`;
+        list.innerHTML = `<div class="col-span-full text-xs text-slate-400 italic p-4 rounded-xl bg-white dark:bg-surface hairline">No ideas dumped in this category yet.</div>`;
         return;
       }
       list.innerHTML = filtered.map(idea => {
@@ -950,11 +1153,11 @@
                 <span class="text-[10px] opacity-50 ml-1">${c.at}${c.edited ? ' (edited)' : ''}</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0 text-[10px]">
-                <button onclick="editIdeaComment('${idea.id}','${c.id}')" class="text-slate-400 hover:text-indigo-400" title="Edit comment">✎</button>
-                <button onclick="deleteIdeaComment('${idea.id}','${c.id}')" class="text-slate-400 hover:text-red-400" title="Delete comment">✕</button>
+                <button onclick="editIdeaComment('${idea.id}','${c.id}')" class="text-slate-400 hover:text-indigo-400">✎</button>
+                <button onclick="deleteIdeaComment('${idea.id}','${c.id}')" class="text-slate-400 hover:text-red-400">✕</button>
               </div>
             </div>
-            ${c.image ? `<img src="${c.image}" onclick="openLightbox(this.src)" class="max-h-40 rounded-lg border border-slate-200 dark:border-white/10 cursor-zoom-in" alt="Comment attachment" />` : ''}
+            ${c.image ? `<img src="${c.image}" onclick="openLightbox(this.src)" class="max-h-40 rounded-lg border border-slate-200 dark:border-white/10 cursor-zoom-in" />` : ''}
           </div>`).join('');
 
         return `
@@ -965,7 +1168,7 @@
                 <h3 class="text-xs font-semibold leading-snug">${idea.title}</h3>
                 <div class="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">Posted by ${idea.author} • ${idea.createdAt} ${idea.url ? `• <a href="${idea.url}" target="_blank" class="text-indigo-500 hover:underline">Link ↗</a>` : ''}</div>
               </div>
-              <button onclick="deleteIdeaLog('${idea.id}')" class="text-slate-400 hover:text-red-400 text-xs shrink-0" title="Remove">✕</button>
+              <button onclick="deleteIdeaLog('${idea.id}')" class="text-slate-400 hover:text-red-400 text-xs shrink-0">✕</button>
             </div>
             <div class="flex items-center gap-2 text-[11px]">
               <button onclick="voteIdea('${idea.id}')" class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-elevated hover:bg-amber-500/20 hairline">👍 ${idea.votes || 0}</button>
@@ -979,11 +1182,8 @@
                   <button type="button" onclick="clearPendingImg('${idea.id}')" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] flex items-center justify-center">✕</button>
                 </div>` : ''}
               <form onsubmit="addIdeaComment(event,'${idea.id}')" class="flex gap-1.5 items-center">
-                <input name="comment" onpaste="handleCommentPaste(event,'${idea.id}')" placeholder="Reply as ${currentUser} (Ctrl+V to paste image)..." class="flex-1 min-w-0 px-2 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
-                <label class="px-1.5 py-1 text-[11px] rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer shrink-0" title="Attach image">
-                  📎
-                  <input type="file" accept="image/*" class="hidden" onchange="handleCommentFile(event,'${idea.id}')" />
-                </label>
+                <input name="comment" onpaste="handleCommentPaste(event,'${idea.id}')" placeholder="Reply as ${currentUser} (Ctrl+V image)..." class="flex-1 min-w-0 px-2 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+                <label class="px-1.5 py-1 text-[11px] rounded-lg bg-slate-200 dark:bg-white/10 cursor-pointer shrink-0">📎<input type="file" accept="image/*" class="hidden" onchange="handleCommentFile(event,'${idea.id}')" /></label>
                 <button type="submit" class="px-2 py-1 text-[11px] rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 shrink-0">Reply</button>
               </form>
             </div>
@@ -991,32 +1191,165 @@
       }).join('');
     }
 
+    // Dedicated Wine Log Rendering
+    function wineAvg(w) {
+      const vals = [Number(w.rateLouix), Number(w.rateJacob)].filter(n => n > 0);
+      return vals.length ? (vals.reduce((a,b) => a+b, 0) / vals.length) : 0;
+    }
+    function renderWineLog() {
+      document.querySelectorAll('.wine-filter').forEach(b => {
+        const active = b.dataset.wf === wineFilter;
+        b.className = `wine-filter px-2.5 py-1 rounded-lg hairline ${active ? 'bg-rose-600 text-white font-medium' : 'bg-white dark:bg-surface text-slate-600 dark:text-zinc-300'}`;
+      });
+      const sortMode = document.getElementById('wineSort')?.value || 'day';
+      let list = [...state.wines];
+      if (wineFilter === 'buy') list = list.filter(w => w.buyAgain);
+      else if (wineFilter !== 'all') list = list.filter(w => w.style === wineFilter);
+
+      if (sortMode === 'rating') list.sort((a, b) => wineAvg(b) - wineAvg(a));
+      else list.sort((a, b) => a.day - b.day);
+
+      const allAvgVals = state.wines.map(wineAvg).filter(v => v > 0);
+      const overallAvg = allAvgVals.length ? (allAvgVals.reduce((a,b) => a+b, 0) / allAvgVals.length).toFixed(2) : '—';
+      const topWine = [...state.wines].sort((a,b) => wineAvg(b) - wineAvg(a))[0];
+
+      document.getElementById('wineStatCount').textContent = state.wines.length;
+      document.getElementById('wineStatBuyAgain').textContent = `${state.wines.filter(w => w.buyAgain).length} marked ★ Drink Again`;
+      document.getElementById('wineStatAvg').textContent = overallAvg !== '—' ? `${overallAvg} / 5 ★` : '—';
+      document.getElementById('wineStatTop').textContent = topWine ? topWine.name : '—';
+
+      const grid = document.getElementById('wineLogGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full p-6 rounded-2xl bg-white dark:bg-surface hairline text-xs text-slate-400 italic text-center">No wines logged yet in this view. Click "+ Log Wine" to record your next bottle!</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(w => {
+        const avg = wineAvg(w);
+        return `
+          <div class="p-4 rounded-2xl bg-white dark:bg-surface hairline space-y-2 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap text-[10px] mb-1">
+                  <span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-medium">${w.style}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-elevated">Day ${w.day}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-elevated">${w.format || 'Bottle'}</span>
+                  ${w.buyAgain ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold">★ Buy Again</span>` : ''}
+                </div>
+                <h3 class="text-sm font-semibold leading-snug">${w.name} ${w.vintage ? `<span class="text-slate-400 font-normal">${w.vintage}</span>` : ''}</h3>
+                <div class="text-[11px] text-slate-500 dark:text-zinc-400">${w.region || ''}${w.meal ? ` • @ ${w.meal}` : ''} ${w.price ? `• €${Number(w.price).toFixed(0)} (~HK$${Math.round(w.price * fxRate)})` : ''}</div>
+              </div>
+              <button onclick="openWineModal('${w.id}')" class="text-slate-400 hover:text-indigo-400 text-xs shrink-0">✎</button>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] bg-slate-50 dark:bg-elevated rounded-xl px-2.5 py-1.5">
+              <span>Louix: <strong>${w.rateLouix || '—'}</strong></span>
+              <span>Jacob: <strong>${w.rateJacob || '—'}</strong></span>
+              <span class="ml-auto text-amber-500 font-bold">${avg ? `Avg ${avg.toFixed(1)} ★` : ''}</span>
+            </div>
+            ${w.notes ? `<p class="text-xs text-slate-600 dark:text-zinc-300">${w.notes}</p>` : ''}
+            ${w.photo ? `<img src="${w.photo}" onclick="openLightbox(this.src)" class="max-h-40 w-full object-cover rounded-xl border border-slate-200 dark:border-white/10 cursor-zoom-in mt-auto" />` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    window.setWineFilter = f => { wineFilter = f; renderWineLog(); };
+    window.openWineModal = (id = null) => {
+      const form = document.getElementById('wineForm'); form.reset();
+      pendingWinePhoto = '';
+      document.getElementById('wmPhotoPreview').innerHTML = '';
+      const delBtn = document.getElementById('wmDeleteBtn');
+      if (id) {
+        const w = state.wines.find(x => x.id === id);
+        if (!w) return;
+        document.getElementById('wineModalTitle').textContent = 'Edit Wine Entry';
+        document.getElementById('wmId').value = w.id;
+        document.getElementById('wmDay').value = w.day;
+        document.getElementById('wmStyle').value = w.style;
+        document.getElementById('wmName').value = w.name;
+        document.getElementById('wmVintage').value = w.vintage || '';
+        document.getElementById('wmRegion').value = w.region || '';
+        document.getElementById('wmPrice').value = w.price || 0;
+        document.getElementById('wmMeal').value = w.meal || '';
+        document.getElementById('wmFormat').value = w.format || 'Bottle';
+        document.getElementById('wmRateLouix').value = w.rateLouix || '';
+        document.getElementById('wmRateJacob').value = w.rateJacob || '';
+        document.getElementById('wmNotes').value = w.notes || '';
+        document.getElementById('wmBuyAgain').checked = !!w.buyAgain;
+        pendingWinePhoto = w.photo || '';
+        if (pendingWinePhoto) document.getElementById('wmPhotoPreview').innerHTML = `<img src="${pendingWinePhoto}" class="max-h-24 rounded-lg border border-rose-400" />`;
+        delBtn.classList.remove('hidden');
+        delBtn.onclick = () => { state.wines = state.wines.filter(x => x.id !== id); saveState(); closeModal('wineModal'); renderWineLog(); };
+      } else {
+        document.getElementById('wineModalTitle').textContent = '🍷 Log Wine';
+        document.getElementById('wmId').value = '';
+        delBtn.classList.add('hidden');
+      }
+      document.getElementById('wineModal').classList.remove('hidden');
+    };
+    window.handleWinePhotoPaste = async e => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            pendingWinePhoto = await compressImageFile(file);
+            document.getElementById('wmPhotoPreview').innerHTML = `<img src="${pendingWinePhoto}" class="max-h-24 rounded-lg border border-rose-400" />`;
+          }
+          break;
+        }
+      }
+    };
+    window.handleWinePhotoFile = async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingWinePhoto = await compressImageFile(file);
+      document.getElementById('wmPhotoPreview').innerHTML = `<img src="${pendingWinePhoto}" class="max-h-24 rounded-lg border border-rose-400" />`;
+    };
+    document.getElementById('wineForm').onsubmit = e => {
+      e.preventDefault();
+      const id = document.getElementById('wmId').value || 'w' + Date.now();
+      const obj = {
+        id,
+        day: Number(document.getElementById('wmDay').value),
+        style: document.getElementById('wmStyle').value,
+        name: document.getElementById('wmName').value.trim(),
+        vintage: document.getElementById('wmVintage').value.trim(),
+        region: document.getElementById('wmRegion').value.trim(),
+        price: Number(document.getElementById('wmPrice').value) || 0,
+        meal: document.getElementById('wmMeal').value.trim(),
+        format: document.getElementById('wmFormat').value,
+        rateLouix: Number(document.getElementById('wmRateLouix').value) || 0,
+        rateJacob: Number(document.getElementById('wmRateJacob').value) || 0,
+        notes: document.getElementById('wmNotes').value.trim(),
+        buyAgain: document.getElementById('wmBuyAgain').checked,
+        photo: pendingWinePhoto
+      };
+      const idx = state.wines.findIndex(x => x.id === id);
+      if (idx >= 0) state.wines[idx] = obj; else state.wines.push(obj);
+      if (document.getElementById('wmLogExp').checked && obj.price > 0) {
+        state.expenses.push({ id: 'e' + Date.now(), desc: `Wine: ${obj.name} (${obj.meal || 'Day '+obj.day})`, amount: obj.price, paidBy: currentUser, split: '50/50' });
+      }
+      saveState(); closeModal('wineModal'); renderAll();
+    };
+
+    // Smarter Map with Day Filter + Route Polyline
     function initMap() {
       if (mapInstance) return;
       mapInstance = L.map('tripMap').setView(CITY_CENTERS.paris.coords, 12);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-      }).addTo(mapInstance);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(mapInstance);
       radiusLayer = L.layerGroup().addTo(mapInstance);
+      routeLayer = L.layerGroup().addTo(mapInstance);
       pinLayer = L.layerGroup().addTo(mapInstance);
 
       mapInstance.on('click', e => {
         const name = prompt('Name for this pinned spot:');
         if (!name || !name.trim()) return;
         const note = prompt('Short note (optional):', '') || '';
+        const dayStr = prompt('Assign to Day (1–9, leave blank for none):', '');
+        const dayNum = Number(dayStr) >= 1 && Number(dayStr) <= 9 ? Number(dayStr) : null;
         const distParis = Math.hypot(e.latlng.lat - CITY_CENTERS.paris.coords[0], e.latlng.lng - CITY_CENTERS.paris.coords[1]);
         const distBcn = Math.hypot(e.latlng.lat - CITY_CENTERS.barcelona.coords[0], e.latlng.lng - CITY_CENTERS.barcelona.coords[1]);
-        state.mapPins.push({
-          id: 'p' + Date.now(),
-          name: name.trim(),
-          city: distParis <= distBcn ? 'paris' : 'barcelona',
-          lat: e.latlng.lat,
-          lng: e.latlng.lng,
-          note: note.trim()
-        });
-        saveState();
-        renderMapPins();
+        state.mapPins.push({ id: 'p' + Date.now(), name: name.trim(), city: distParis <= distBcn ? 'paris' : 'barcelona', day: dayNum, time: '', lat: e.latlng.lat, lng: e.latlng.lng, note: note.trim() });
+        saveState(); renderMapPins();
       });
       renderMapPins();
     }
@@ -1030,66 +1363,142 @@
     window.renderMapPins = () => {
       if (!mapInstance) return;
       radiusLayer.clearLayers();
+      routeLayer.clearLayers();
       pinLayer.clearLayers();
+
       if (document.getElementById('toggleRadius')?.checked) {
         Object.values(CITY_CENTERS).forEach(c => {
           L.circle(c.coords, { radius: 10000, color: c.color, fillColor: c.color, fillOpacity: 0.08, weight: 1.5, dashArray: '5,5' }).addTo(radiusLayer);
         });
       }
-      state.mapPins.forEach(p => {
+      const dayFilter = document.getElementById('mapDayFilter')?.value || 'all';
+      const visible = dayFilter === 'all' ? state.mapPins : state.mapPins.filter(p => String(p.day) === String(dayFilter));
+
+      if (document.getElementById('toggleRoute')?.checked && visible.length > 1) {
+        const groups = {};
+        visible.forEach(p => {
+          const key = p.day || 'unassigned';
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(p);
+        });
+        Object.entries(groups).forEach(([dayKey, pts]) => {
+          if (dayKey === 'unassigned' || pts.length < 2) return;
+          pts.sort((a, b) => toMins(a.time) - toMins(b.time));
+          const latlngs = pts.map(p => [p.lat, p.lng]);
+          const col = DAY_ROUTE_COLORS[(Number(dayKey) - 1) % DAY_ROUTE_COLORS.length] || '#6366f1';
+          L.polyline(latlngs, { color: col, weight: 3, dashArray: '6,6', opacity: 0.85 }).addTo(routeLayer);
+        });
+      }
+
+      visible.forEach(p => {
         const m = L.marker([p.lat, p.lng]).addTo(pinLayer);
-        m.bindPopup(`<div class="text-xs"><strong>${p.name}</strong>${p.note ? `<br/>${p.note}` : ''}<br/><button onclick="deleteMapPin('${p.id}')" style="color:#ef4444;font-size:11px;margin-top:4px;cursor:pointer;">Delete pin</button></div>`);
+        m.bindPopup(`<div class="text-xs"><strong>${p.name}</strong>${p.day ? ` <span style="color:#6366f1">(Day ${p.day}${p.time ? ' ' + p.time : ''})</span>` : ''}${p.note ? `<br/>${p.note}` : ''}<br/><button onclick="deleteMapPin('${p.id}')" style="color:#ef4444;font-size:11px;margin-top:4px;cursor:pointer;">Delete pin</button></div>`);
       });
-      document.getElementById('pinCount').textContent = state.mapPins.length;
-      document.getElementById('pinList').innerHTML = state.mapPins.map(p => `
+
+      document.getElementById('pinCount').textContent = visible.length;
+      document.getElementById('pinList').innerHTML = visible.map(p => `
         <div class="p-2 rounded-xl bg-slate-50 dark:bg-elevated hairline flex items-start justify-between gap-2">
           <button onclick="flyToPin(${p.lat},${p.lng})" class="text-left flex-1 min-w-0">
             <div class="font-medium truncate">${p.name}</div>
-            <div class="text-[10px] text-slate-500 dark:text-zinc-400 truncate">${p.city === 'paris' ? 'Paris' : 'Barcelona'}${p.note ? ' • ' + p.note : ''}</div>
+            <div class="text-[10px] text-slate-500 dark:text-zinc-400 truncate">${p.day ? `Day ${p.day} • ` : ''}${p.city === 'paris' ? 'Paris' : 'Barcelona'}</div>
           </button>
           <button onclick="deleteMapPin('${p.id}')" class="text-slate-400 hover:text-red-400 text-[10px]">✕</button>
-        </div>`).join('') || '<div class="text-slate-400 italic text-[11px]">No pins yet.</div>';
+        </div>`).join('') || '<div class="text-slate-400 italic text-[11px]">No pins for this filter.</div>';
     };
 
     window.flyToPin = (lat, lng) => { mapInstance?.setView([lat, lng], 15); };
-    window.deleteMapPin = id => {
-      state.mapPins = state.mapPins.filter(p => p.id !== id);
-      saveState();
-      renderMapPins();
-    };
+    window.deleteMapPin = id => { state.mapPins = state.mapPins.filter(p => p.id !== id); saveState(); renderMapPins(); };
 
     document.getElementById('mapSearchForm').onsubmit = async e => {
       e.preventDefault();
       const q = document.getElementById('mapSearchInput').value.trim();
       if (!q) return;
+      await geocodeAndPin(q, null, '');
+      document.getElementById('mapSearchInput').value = '';
+    };
+
+    async function geocodeAndPin(query, day = null, time = '') {
       const status = document.getElementById('mapStatus');
-      status.textContent = `Searching "${q}"...`;
+      if (status) status.textContent = `Searching "${query}"...`;
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`);
         const data = await res.json();
-        if (!data || data.length === 0) {
-          status.textContent = `No results found for "${q}". Try adding "Paris" or "Barcelona".`;
-          return;
+        if (!data || !data.length) {
+          if (status) status.textContent = `No results found for "${query}".`;
+          alert(`Could not locate "${query}" automatically. Try adding "Paris" or "Barcelona".`);
+          return false;
         }
         const hit = data[0];
         const lat = parseFloat(hit.lat), lng = parseFloat(hit.lon);
         const distParis = Math.hypot(lat - CITY_CENTERS.paris.coords[0], lng - CITY_CENTERS.paris.coords[1]);
         const distBcn = Math.hypot(lat - CITY_CENTERS.barcelona.coords[0], lng - CITY_CENTERS.barcelona.coords[1]);
-        state.mapPins.push({
-          id: 'p' + Date.now(),
-          name: q,
-          city: distParis <= distBcn ? 'paris' : 'barcelona',
-          lat, lng,
-          note: (hit.display_name || '').split(',').slice(0, 2).join(',')
-        });
+        state.mapPins.push({ id: 'p' + Date.now(), name: query, city: distParis <= distBcn ? 'paris' : 'barcelona', day, time, lat, lng, note: (hit.display_name || '').split(',').slice(0, 2).join(',') });
         saveState();
-        renderMapPins();
-        mapInstance.setView([lat, lng], 15);
-        document.getElementById('mapSearchInput').value = '';
-        status.textContent = `Pinned: ${hit.display_name}`;
+        if (mapInstance) { renderMapPins(); mapInstance.setView([lat, lng], 15); }
+        if (status) status.textContent = `Pinned: ${hit.display_name}`;
+        return true;
       } catch {
-        status.textContent = 'Search failed. Please check your internet connection or click directly on the map.';
+        if (status) status.textContent = 'Search failed. Check your connection.';
+        return false;
       }
+    }
+
+    window.oneClickPinFromModal = async () => {
+      const title = document.getElementById('imTitle').value.trim();
+      const day = Number(document.getElementById('imDay').value);
+      const start = document.getElementById('imStart').value;
+      if (!title) { alert('Enter a title first.'); return; }
+      const cityHint = day <= 5 ? 'Paris' : 'Barcelona';
+      const ok = await geocodeAndPin(`${title}, ${cityHint}`, day, start);
+      if (ok) { alert(`Pinned "${title}" to Day ${day} on the Map!`); }
+    };
+
+    // Export / Print Summary (with Wine Log)
+    function buildExportMarkdown() {
+      let md = `# 2027 Europe Trip — Paris & Barcelona (3–11 Apr 2027)\n\n`;
+      state.days.forEach(d => {
+        const items = [...state.items.filter(i => i.day === d.day)].sort((a,b) => toMins(a.start) - toMins(b.start));
+        const hotelNames = d.hotels.map(hid => HOTELS[hid]?.name || hid).join(' → ');
+        md += `## Day ${d.day}: ${d.title} (${d.date})\n`;
+        if (hotelNames) md += `**Hotel:** ${hotelNames}\n`;
+        if (!items.length) md += `- *(No items yet)*\n`;
+        items.forEach(i => {
+          md += `- **${i.start}** (${formatDur(i.duration)}) [${i.type.toUpperCase()}] ${i.title} — €${Number(i.price||0).toFixed(2)} (${i.status})${i.url ? ` [Link](${i.url})` : ''}\n`;
+        });
+        md += `\n`;
+      });
+      md += `## 🍷 Wine Log (${state.wines.length} bottles/glasses)\n`;
+      state.wines.forEach(w => {
+        md += `- **Day ${w.day}** — ${w.name} ${w.vintage || ''} (${w.style}, ${w.region || ''}) @ ${w.meal || '—'} | Louix: ${w.rateLouix||'—'} / Jacob: ${w.rateJacob||'—'}${w.buyAgain ? ' ★ Drink Again' : ''}\n  ${w.notes || ''}\n`;
+      });
+      const totalExp = state.expenses.reduce((s,e) => s + Number(e.amount), 0);
+      md += `\n## Expenses Summary\nTotal Logged: **€${totalExp.toFixed(2)}** (~HK$${Math.round(totalExp * fxRate)})\n`;
+      state.expenses.forEach(e => {
+        md += `- ${e.desc} — €${Number(e.amount).toFixed(2)} (Paid by ${e.paidBy}, Split: ${e.split})\n`;
+      });
+      return md;
+    }
+    window.openExportModal = () => {
+      document.getElementById('exportText').value = buildExportMarkdown();
+      document.getElementById('exportModal').classList.remove('hidden');
+    };
+    window.copyExportText = () => {
+      const ta = document.getElementById('exportText');
+      ta.select(); navigator.clipboard.writeText(ta.value);
+      alert('Copied Markdown summary to clipboard!');
+    };
+    window.downloadExportMd = () => {
+      const blob = new Blob([buildExportMarkdown()], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '2027-europe-trip-summary.md';
+      a.click();
+    };
+    window.printSummary = () => {
+      const pa = document.getElementById('printArea');
+      pa.innerHTML = `<pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;line-height:1.5;">${buildExportMarkdown().replace(/</g,'&lt;')}</pre>`;
+      closeModal('exportModal');
+      window.print();
     };
 
     function renderDashboard() {
@@ -1121,23 +1530,36 @@
       }).join('');
     }
 
+    // Expenses with Split Rules Beyond 50/50
     function renderExpenses() {
       const total = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
-      const louixPaid = state.expenses.filter(e => e.paidBy === 'Louix').reduce((s, e) => s + Number(e.amount), 0);
-      const jacobPaid = state.expenses.filter(e => e.paidBy === 'Jacob').reduce((s, e) => s + Number(e.amount), 0);
-      const diff = (louixPaid - jacobPaid) / 2;
+      let jacobOwesLouix = 0;
+      state.expenses.forEach(e => {
+        const amt = Number(e.amount) || 0;
+        if (e.split === 'louix100') {
+          if (e.paidBy === 'Jacob') jacobOwesLouix -= amt; // Louix owes Jacob full amount
+        } else if (e.split === 'jacob100') {
+          if (e.paidBy === 'Louix') jacobOwesLouix += amt; // Jacob owes Louix full amount
+        } else {
+          // 50/50
+          if (e.paidBy === 'Louix') jacobOwesLouix += amt / 2;
+          else jacobOwesLouix -= amt / 2;
+        }
+      });
 
       document.getElementById('expTotalEur').textContent = `€${total.toFixed(2)}`;
       document.getElementById('expTotalHkd').textContent = `~HK$${Math.round(total * fxRate).toLocaleString()}`;
       document.getElementById('expBalance').textContent =
-        Math.abs(diff) < 0.01 ? 'All settled up' :
-        diff > 0 ? `Jacob owes Louix €${diff.toFixed(2)} (~HK$${Math.round(diff * fxRate)})` :
-                   `Louix owes Jacob €${Math.abs(diff).toFixed(2)} (~HK$${Math.round(Math.abs(diff) * fxRate)})`;
+        Math.abs(jacobOwesLouix) < 0.01 ? 'All settled up' :
+        jacobOwesLouix > 0 ? `Jacob owes Louix €${jacobOwesLouix.toFixed(2)} (~HK$${Math.round(jacobOwesLouix * fxRate)})` :
+                             `Louix owes Jacob €${Math.abs(jacobOwesLouix).toFixed(2)} (~HK$${Math.round(Math.abs(jacobOwesLouix) * fxRate)})`;
 
+      const splitLabel = s => s === 'louix100' ? 'Louix 100%' : s === 'jacob100' ? 'Jacob 100%' : '50/50';
       document.getElementById('expTableBody').innerHTML = state.expenses.map(e => `
         <tr>
           <td class="px-4 py-2.5 font-medium">${e.desc}</td>
           <td class="px-4 py-2.5">${e.paidBy}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-elevated text-[10px]">${splitLabel(e.split)}</span></td>
           <td class="px-4 py-2.5 text-right tabular-nums">€${Number(e.amount).toFixed(2)}</td>
           <td class="px-4 py-2.5 text-right tabular-nums text-slate-500 dark:text-zinc-400">HK$${Math.round(e.amount * fxRate)}</td>
           <td class="px-4 py-2.5 text-right"><button onclick="deleteExpense('${e.id}')" class="text-red-500 hover:underline">Remove</button></td>
@@ -1175,7 +1597,7 @@
       document.getElementById('selHkd').textContent = `HK$${Math.round(total * fxRate)}`;
     }
 
-    // Drag & Drop Handlers
+    // Drag & Drop
     window.handleDragStart = (e, id) => {
       if (resizingId) { e.preventDefault(); return; }
       dragItemId = id;
@@ -1188,114 +1610,63 @@
       document.querySelectorAll('.drop-highlight').forEach(el => el.classList.remove('drop-highlight'));
       dragItemId = null;
     };
-    window.handleSlotDragOver = e => {
-      e.preventDefault();
-      e.dataTransfer.dropEffect = 'move';
-      e.currentTarget.classList.add('drop-highlight');
-    };
+    window.handleSlotDragOver = e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; e.currentTarget.classList.add('drop-highlight'); };
     window.handleDrop = (e, day, start) => {
       e.preventDefault();
       e.currentTarget.classList.remove('drop-highlight');
       const id = dragItemId || e.dataTransfer.getData('text/plain');
       const item = state.items.find(i => i.id === id);
       if (item) {
-        item.day = day;
-        item.start = start;
+        item.day = day; item.start = start;
         const maxDur = END_HOUR * 60 - toMins(start);
         if (item.duration > maxDur) item.duration = Math.max(30, maxDur);
-        saveState();
-        renderAll();
+        saveState(); renderAll();
       }
       dragItemId = null;
     };
 
-    // Resize Duration
+    // Resize
     window.startResize = (e, id) => {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault(); e.stopPropagation();
       const item = state.items.find(i => i.id === id);
       if (!item) return;
-      resizingId = id;
-      resizeStartY = e.clientY;
-      resizeStartDur = item.duration;
+      resizingId = id; resizeStartY = e.clientY; resizeStartDur = item.duration;
       const cardEl = document.querySelector(`[data-id="${id}"]`);
       if (cardEl) { cardEl.setAttribute('draggable', 'false'); cardEl.classList.add('resizing'); }
-
       const onMove = ev => {
         if (!resizingId) return;
         const deltaSlots = Math.round((ev.clientY - resizeStartY) / SLOT_HEIGHT);
-        let newDur = resizeStartDur + deltaSlots * SLOT_MINUTES;
-        const maxDur = END_HOUR * 60 - toMins(item.start);
-        newDur = Math.max(30, Math.min(maxDur, newDur));
+        let newDur = Math.max(30, Math.min(END_HOUR * 60 - toMins(item.start), resizeStartDur + deltaSlots * SLOT_MINUTES));
         if (cardEl) cardEl.style.height = `${Math.max(36, (newDur / SLOT_MINUTES) * SLOT_HEIGHT - 4)}px`;
         item.duration = newDur;
       };
       const onUp = () => {
-        document.removeEventListener('mousemove', onMove);
-        document.removeEventListener('mouseup', onUp);
+        document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp);
         if (cardEl) { cardEl.setAttribute('draggable', 'true'); cardEl.classList.remove('resizing'); }
-        resizingId = null;
-        saveState();
-        renderAll();
+        resizingId = null; saveState(); renderAll();
       };
-      document.addEventListener('mousemove', onMove);
-      document.addEventListener('mouseup', onUp);
+      document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp);
     };
 
-    // Idea Dump + Comment Image / Edit / Delete Handlers
+    // Idea Dump Handlers
     document.getElementById('ideaDumpForm').onsubmit = e => {
       e.preventDefault();
       const title = document.getElementById('dumpTitle').value.trim();
       if (!title) return;
       const now = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      state.ideaLogs.unshift({
-        id: 'd' + Date.now(),
-        title,
-        category: document.getElementById('dumpCategory').value,
-        url: document.getElementById('dumpUrl').value.trim(),
-        author: currentUser,
-        createdAt: now,
-        votes: 1,
-        comments: []
-      });
-      e.target.reset();
-      saveState();
-      renderIdeaLog();
+      state.ideaLogs.unshift({ id: 'd' + Date.now(), title, category: document.getElementById('dumpCategory').value, url: document.getElementById('dumpUrl').value.trim(), author: currentUser, createdAt: now, votes: 1, comments: [] });
+      e.target.reset(); saveState(); renderIdeaLog();
     };
     window.setDumpFilter = f => { dumpFilter = f; renderIdeaLog(); };
-    window.voteIdea = id => {
-      const idea = state.ideaLogs.find(x => x.id === id);
-      if (idea) { idea.votes = (idea.votes || 0) + 1; saveState(); renderIdeaLog(); }
-    };
-    window.deleteIdeaLog = id => {
-      state.ideaLogs = state.ideaLogs.filter(x => x.id !== id);
-      delete pendingCommentImages[id];
-      saveState();
-      renderIdeaLog();
-    };
+    window.voteIdea = id => { const idea = state.ideaLogs.find(x => x.id === id); if (idea) { idea.votes = (idea.votes || 0) + 1; saveState(); renderIdeaLog(); } };
+    window.deleteIdeaLog = id => { state.ideaLogs = state.ideaLogs.filter(x => x.id !== id); delete pendingCommentImages[id]; saveState(); renderIdeaLog(); };
     window.handleCommentPaste = async (e, ideaId) => {
-      const items = e.clipboardData?.items || [];
-      for (const item of items) {
-        if (item.type.startsWith('image/')) {
-          const file = item.getAsFile();
-          if (file) {
-            pendingCommentImages[ideaId] = await compressImageFile(file);
-            renderIdeaLog();
-          }
-          break;
-        }
+      for (const item of (e.clipboardData?.items || [])) {
+        if (item.type.startsWith('image/')) { const file = item.getAsFile(); if (file) { pendingCommentImages[ideaId] = await compressImageFile(file); renderIdeaLog(); } break; }
       }
     };
-    window.handleCommentFile = async (e, ideaId) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      pendingCommentImages[ideaId] = await compressImageFile(file);
-      renderIdeaLog();
-    };
-    window.clearPendingImg = ideaId => {
-      delete pendingCommentImages[ideaId];
-      renderIdeaLog();
-    };
+    window.handleCommentFile = async (e, ideaId) => { const file = e.target.files?.[0]; if (!file) return; pendingCommentImages[ideaId] = await compressImageFile(file); renderIdeaLog(); };
+    window.clearPendingImg = ideaId => { delete pendingCommentImages[ideaId]; renderIdeaLog(); };
     window.addIdeaComment = (e, id) => {
       e.preventDefault();
       const idea = state.ideaLogs.find(x => x.id === id);
@@ -1303,38 +1674,23 @@
       const image = pendingCommentImages[id] || '';
       if (!idea || (!text && !image)) return;
       if (!idea.comments) idea.comments = [];
-      const at = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      idea.comments.push({ id: 'c' + Date.now(), author: currentUser, text, at, image });
-      delete pendingCommentImages[id];
-      saveState();
-      renderIdeaLog();
+      idea.comments.push({ id: 'c' + Date.now(), author: currentUser, text, at: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), image });
+      delete pendingCommentImages[id]; saveState(); renderIdeaLog();
     };
     window.editIdeaComment = (ideaId, commentId) => {
-      const idea = state.ideaLogs.find(x => x.id === ideaId);
-      const c = idea?.comments?.find(x => x.id === commentId);
+      const c = state.ideaLogs.find(x => x.id === ideaId)?.comments?.find(x => x.id === commentId);
       if (!c) return;
       const updated = prompt('Edit comment:', c.text || '');
-      if (updated !== null) {
-        c.text = updated.trim();
-        c.edited = true;
-        saveState();
-        renderIdeaLog();
-      }
+      if (updated !== null) { c.text = updated.trim(); c.edited = true; saveState(); renderIdeaLog(); }
     };
     window.deleteIdeaComment = (ideaId, commentId) => {
       const idea = state.ideaLogs.find(x => x.id === ideaId);
       if (!idea) return;
-      idea.comments = (idea.comments || []).filter(x => x.id !== commentId);
-      saveState();
-      renderIdeaLog();
+      idea.comments = (idea.comments || []).filter(x => x.id !== commentId); saveState(); renderIdeaLog();
     };
-    window.openLightbox = src => {
-      document.getElementById('imgLightboxSrc').src = src;
-      document.getElementById('imgLightbox').classList.remove('hidden');
-    };
+    window.openLightbox = src => { document.getElementById('imgLightboxSrc').src = src; document.getElementById('imgLightbox').classList.remove('hidden'); };
     window.promoteIdea = id => {
-      const idea = state.ideaLogs.find(x => x.id === id);
-      if (!idea) return;
+      const idea = state.ideaLogs.find(x => x.id === id); if (!idea) return;
       openItemModal(null, 1, '12:00');
       document.getElementById('imTitle').value = idea.title;
       document.getElementById('imType').value = idea.category;
@@ -1342,13 +1698,12 @@
       document.getElementById('imStatus').value = 'planned';
     };
 
-    // Other Global Handlers
+    // Other Handlers
     window.toggleSelect = id => { selectedIds.has(id) ? selectedIds.delete(id) : selectedIds.add(id); renderAll(); };
     window.clearSelection = () => { selectedIds.clear(); renderAll(); };
     window.setDayColor = (day, color) => { const d = state.days.find(x => x.day === day); if (d) { d.color = color; saveState(); renderCalendar(); } };
     window.setDayPhoto = day => {
-      const d = state.days.find(x => x.day === day);
-      if (!d) return;
+      const d = state.days.find(x => x.day === day); if (!d) return;
       const url = prompt('Paste an image URL for this day header (leave blank to clear):', d.photo || '');
       if (url !== null) { d.photo = url.trim(); saveState(); renderCalendar(); }
     };
@@ -1369,8 +1724,7 @@
       const form = document.getElementById('itemForm'); form.reset();
       const delBtn = document.getElementById('imDeleteBtn');
       if (id) {
-        const item = state.items.find(i => i.id === id);
-        if (!item) return;
+        const item = state.items.find(i => i.id === id); if (!item) return;
         document.getElementById('itemModalTitle').textContent = 'Edit Item';
         document.getElementById('imId').value = item.id;
         document.getElementById('imDay').value = item.day;
@@ -1416,7 +1770,7 @@
     };
     document.getElementById('expForm').onsubmit = e => {
       e.preventDefault();
-      state.expenses.push({ id: 'e' + Date.now(), desc: document.getElementById('expDesc').value.trim(), amount: Number(document.getElementById('expAmount').value), paidBy: document.getElementById('expPaidBy').value });
+      state.expenses.push({ id: 'e' + Date.now(), desc: document.getElementById('expDesc').value.trim(), amount: Number(document.getElementById('expAmount').value), paidBy: document.getElementById('expPaidBy').value, split: document.getElementById('expSplit').value });
       e.target.reset(); saveState(); renderExpenses();
     };
     window.deleteExpense = id => { state.expenses = state.expenses.filter(x => x.id !== id); saveState(); renderExpenses(); };
