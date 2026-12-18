@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head><script type='text/javascript' nonce='MqMGIvAT+jftoi3hXoGn2g==' src='https://contribution.usercontent.google.com/BCDsTz8XQ1jpSbF0ED54mPxqiyzTvjI5ckymCYSfqEzpLFCKX03nDSa_xXBuzk-PMo-mYAVNIxPt-KcR9_xshzpqaVVUqkyUEdUue7vpU7Bo1I0cLS5-7TgLSG33xm0tWCbYiTd-wOirds7UAuL2wMDT6xK6A0rTi4Fk00RsR5IvYpIp2kuvnH9qyu7wKaGdQmFBYt7bEId14-1DQmXgxDs9j1DIrZ4dGQzNGGiXRULbidWP_nwfcpxKkt1RkS3NUPpOu_riAKoOtJjbRhIrxAgfyXrYjE4VoqYSgoDpqvyL_84MoM6ftg0GU-UmvMtLA-mh3Qd4z9IV67Ff2rK0KF84N3queCIuPB5MHPDtFWSrtvRJK-Pu5h-y2CckudwzsrNb2UEXWcvllpIMigti6yFB8f2eZAJmBgsgWWayddn4ISOU2FqaZSoS-Frvsu67iEXkSfoh9jTvb_8xn8BlF5aLO6DshjY2nBzNVfG31N2J8YglsUFxRHTAil-zgEz8Re6aaJ9_FGjkHqPOD76d0Wmv-3NQFnaKn_ilT-7maruj4Q8AAnhPr0Mg2C0RCuKSypNPd9-6zO7VlsfZawPm97goF4gXE58g9Ao43FrNRdlSewo676yrNVJbxvWQOkxgM6N0fOt6bRDn1thhHCdkFpgjrgFUuXZiek3JTZ7Aw-1PEw-jjhL4bSbJa5kRpIa45s8eoISZpHDoLhjUXg'></script>
+<head><script type='text/javascript' nonce='nk1KfuNZUYzGMERKLSn54g==' src='https://contribution.usercontent.google.com/nWvQZ-hRVmwBbreE1I3svw8Ewb79G_gg73tZzdp_BGcyIsX7TYWTTUe4D4eQC1uDhlEmEumsd3ITWkj7VOWoDsE9s5cQX4N6PaoRyrq-jNWnjS0sOErW3Xn0ez8sGMcPl9zjqjMSFSUesC9a7rsol4hgGnbr0OA8Z3FL14FaNztYq7qYkOEiB2NO8d-8lHpSuFvU2PvKudFOexuoE8tSwO9H3ZY31AY1TIHYOcAOXv7zYZbZBCd5w_fns8XUGSYQsH47M5-nFwBxVSXZUrxX3lmFLVtWmVcYWwTmgS9sAg9tZHRzzzJKZfHcNIaE4yNpw8woJt10wPokVi4Ykjqf3FxhVZfqS9_CQ5a2oE21T2gmAO_tJrF1CJMHbGeS9wFBOBFJrxRaOMqkJicp45f0wMZgO2qA-9L5Vz5Pu6ny7Ux2bdFGdiwuDForaKn0ypQe_SEVzXnkwzel7FUkKAHXNqT0py4H0vvV1lRZc9oQ1lWM3iC7icL6QBNsAZlJEEVMfSWlJ5o-8k3iKF86xv0ylYjNQGpU4uvLTlDojcghsc6NYhEUxwg8JNsRDrM7TtYY46Xodbpeb6qOIfHTtFV1Pr_sVZA5KNZCW1cmSkn3PjV9zys4mZkSP5emVloNlApczkO-M_Btd7q4wIR5rCHHXgv0YKGREXFDqhAGPJZjFuwzH3TWbZlBMPRa1HSq53WealTSEOSEOuUQ-HWTC771FqI'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Europe Trip • Paris &amp; Barcelona</title>
@@ -670,7 +670,7 @@
   <!-- FIREBASE CONFIG & REAL-TIME SYNC SCRIPT -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -830,12 +830,29 @@
       }
     }
 
-    // Auth & Firestore Live Sync
+    // Auth & Firestore Live Sync (use signInWithRedirect on mobile to avoid iOS popup blockers)
+    const isMobileBrowser = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    getRedirectResult(auth).catch(err => {
+      const errBox = document.getElementById('authError');
+      errBox.textContent = err.message || 'Redirect sign-in failed.';
+      errBox.classList.remove('hidden');
+    });
+
     document.getElementById('googleSignInBtn').onclick = async () => {
       const errBox = document.getElementById('authError');
       errBox.classList.add('hidden');
-      try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-      catch (err) {
+      const provider = new GoogleAuthProvider();
+      try {
+        if (isMobileBrowser) {
+          await signInWithRedirect(auth, provider);
+        } else {
+          await signInWithPopup(auth, provider);
+        }
+      } catch (err) {
+        // Fallback to redirect if a desktop popup is blocked or closed by browser
+        if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/popup-closed-by-user') {
+          try { await signInWithRedirect(auth, provider); return; } catch (rErr) { err = rErr; }
+        }
         errBox.textContent = err.message || 'Sign-in failed.';
         errBox.classList.remove('hidden');
       }
