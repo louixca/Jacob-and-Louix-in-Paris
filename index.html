@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head><script type='text/javascript' nonce='Pi0YoAd7kzh5FR9qYbuS9A==' src='https://contribution.usercontent.google.com/60-rG4dceO7qJmuxgrkvbYw5ds4fcuWRleRdvWVSpyIVFPTmZEm17ADvPM2_x1NbsrZlDdFEPBxsHYeaQMKliMaaZIYeVyBSk9N-lTVpu0Lj742zGciYvjSr2Bcsy5tY6uwNiv9dJXuh1S05l6RMNZTR8p8l8X_gEW0svrRUhHXBY0EznXytolHdab2m6o8ncPCJ3y3975po1IJ_aPmxnFEjD2Rd0xwPOVVLwEKqnYLJIPYSZO9yiTuJzdZ7sN1q_nQCBuVJ3n7-HMo-xkju0eUNKdAOuaMkrqSuiF2_BYqwWxLfxr6vckE8-2TsFjKb-ktjPBvw7i09_GsV1dVWEqB3ziklJ-e1hO-uLlmEW1uy0ZXeCdkP9_psXsHMcncDL4Ct__Z17HznHURG6l--iNzbDmT_j7mff4h1RWQBoBu8RMCscxFqCjHxXVx7JGGI96kUtuLrxqHt8TjfbZOGFwzcJPZOZj9mdhqjIymVFYXqn3EWhnGTr_J61YlNNIRB2fIV75TuHfRgxUYVkVley0vdU8nhXdT_spGzcx6wIPKOldl0Z6MnJA364_pPmtNnWWx2D8hvDBgtwI6KZtD0RAonHb8krQrD-r2mWAwZsygfjqyh7dXIekLHKotJ9mmyNxxyVkDBZkqkDjvkr_f6F0Yg0cb3WeuUT2RL_jYT7k83IUCvFRAdGmq9uDJDpltSok0W_3hpTuQNDIAkaQ'></script>
+<head><script type='text/javascript' nonce='bit/xyymJ+aw8X1uTdMpUA==' src='https://contribution.usercontent.google.com/U14i_agrXnmM5qky7SZQVk9M_JInZ49oYc3Mx702srBy62M93ZEEONE2ZHJNCuLUQldUlRjPx0G7xNj9DVEo4nTKK3JN0QXNtcp2jlNWUi73lBh7ljRRPPVfnYN-Bamgg6DlmEwVSWc-q8FP9tx5m3ldqMdqN3x0U9sjvb_mpGA_Uz5AmnN7dLyOe5sDir6mm_ddnyJPx_Gz5JqUdu7UZukNWllJ5gTEGIDgq8DEgqimUX0m3ZeMkdPu4zZOLytvTuyIDT3fyeR1F4jPBbvEQBL4rexi0jcFzuP5Ient-CRmTWSpB70mkjWIHrT5Jbeiy8Wunjw6GWyFVNZw1YjFyQYcX3Qkihfp5RQspn4ikxE6QLAGEEgzd2b07hyQIbBuX5xrqUgqvjUH9yYKFvQm-jr1-1VVCuD_XgsVx7L0Cr6jwAGyelJ7hamLDUX_gTpC077QPTFBSxHVwdBhVwRaJmt3zv4V1ziVAUgemuPtX342PJJOwGEXszAiiZ02C225xJY6sziUkE8CDf7ua41rBRSzmHYkA3eTRrzmjblcMlPZW3VK_6cOst1eElo7mCQqubIfCmNbpzICx8FzXhqgv7iGKByL3XbcOGqmD-Z1rlD6Va3SpzGKlbjTWaepkSt6B8mC3sMSwnLbt9l5RJJHh6mIs3h5BilTrpouvUnd8bFknshf_BfaS2G3mZrrns4REfDW2Aejfxd9DWRpkw'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Europe Trip • Paris &amp; Barcelona</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -74,6 +76,7 @@
     .hover-add-btn { opacity: 0; transition: opacity 0.15s ease; }
     .time-slot:hover .hover-add-btn { opacity: 1; }
     .dragging-card { opacity: 0.45; }
+    .leaflet-container { font-family: inherit; z-index: 10; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen transition-colors duration-200">
@@ -91,6 +94,7 @@
         <nav class="flex items-center gap-1 bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline" id="navTabs">
           <button data-tab="dashboard" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Dashboard</button>
           <button data-tab="itinerary" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Itinerary</button>
+          <button data-tab="map" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Map</button>
           <button data-tab="expenses" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Expenses</button>
           <button data-tab="checklists" class="tab-btn px-3 py-1.5 text-xs font-medium rounded-lg transition">Checklists</button>
         </nav>
@@ -211,7 +215,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold flex items-center gap-2">💡 Idea Dump Log &amp; Discussion Threads</h2>
-            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Dump ideas in the top bar anytime. Discuss below, vote, and click <strong>Add to Itinerary</strong> once you both agree.</p>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Paste screenshots directly into comments (Ctrl+V / Cmd+V) or upload an image. You can edit or delete any comment.</p>
           </div>
           <div class="flex items-center gap-1 text-xs bg-slate-100 dark:bg-elevated p-1 rounded-xl hairline">
             <button onclick="setDumpFilter('all')" class="dump-filter px-2.5 py-1 rounded-lg" data-df="all">All</button>
@@ -221,6 +225,35 @@
           </div>
         </div>
         <div id="ideaLogList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- LIVE MAP TAB (Paris & Barcelona ~10km radius via Leaflet + OpenStreetMap) -->
+    <section id="tab-map" class="hidden space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="focusMapCity('paris')" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-indigo-600 text-white hover:bg-indigo-500 transition">Paris (10 km)</button>
+          <button onclick="focusMapCity('barcelona')" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-teal-600 text-white hover:bg-teal-500 transition">Barcelona (10 km)</button>
+          <label class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-zinc-300 ml-1 cursor-pointer">
+            <input type="checkbox" id="toggleRadius" checked onchange="renderMapPins()" class="accent-indigo-600 rounded" />
+            Show 10 km circle
+          </label>
+        </div>
+        <form id="mapSearchForm" class="flex items-center gap-1.5 flex-1 max-w-md">
+          <input id="mapSearchInput" placeholder="Search place (e.g. Louvre, Bar Brutal)..." class="flex-1 px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-surface hairline outline-none" />
+          <button type="submit" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-800 dark:bg-white/15 text-white hover:opacity-90">Search &amp; Pin</button>
+        </form>
+      </div>
+      <div id="mapStatus" class="text-[11px] text-slate-500 dark:text-zinc-400">Click anywhere on the map to drop a custom pin, or search above. Powered by OpenStreetMap (free, no API key required).</div>
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+        <div class="lg:col-span-3 rounded-2xl overflow-hidden hairline bg-white dark:bg-surface h-[520px]" id="tripMap"></div>
+        <div class="rounded-2xl bg-white dark:bg-surface hairline p-3 flex flex-col max-h-[520px]">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-semibold">Saved Pins (<span id="pinCount">0</span>)</h3>
+            <span class="text-[10px] text-slate-400">Click to focus</span>
+          </div>
+          <div id="pinList" class="space-y-1.5 overflow-y-auto flex-1 text-xs"></div>
+        </div>
       </div>
     </section>
 
@@ -421,6 +454,11 @@
     </form>
   </div>
 
+  <!-- LIGHTBOX FOR COMMENT IMAGES -->
+  <div id="imgLightbox" class="hidden fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <img id="imgLightboxSrc" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl" src="" alt="Preview" />
+  </div>
+
   <!-- FIREBASE CONFIG & APP SCRIPT -->
   <script type="module">
     // =========================================================================
@@ -440,6 +478,10 @@
     const SLOT_MINUTES = 30;
     const SLOT_HEIGHT = 42;
     const SWATCHES = ['#3b82f6', '#0d9488', '#6366f1', '#ec4899', '#f59e0b', '#10b981', '#8b5cf6'];
+    const CITY_CENTERS = {
+      paris: { name: 'Paris', coords: [48.8566, 2.3522], color: '#6366f1' },
+      barcelona: { name: 'Barcelona', coords: [41.3874, 2.1686], color: '#0d9488' }
+    };
 
     let fxRate = 8.42;
     let selectedIds = new Set();
@@ -448,12 +490,19 @@
     let currentUser = localStorage.getItem('trip_user') || 'Louix';
     let dragItemId = null;
 
+    // Pending image data URLs per idea comment form
+    let pendingCommentImages = {};
+
     // Resize state
     let resizingId = null;
     let resizeStartY = 0;
     let resizeStartDur = 60;
 
-    // Default Hotels
+    // Leaflet map state
+    let mapInstance = null;
+    let pinLayer = null;
+    let radiusLayer = null;
+
     const HOTELS = {
       paris: { id: 'paris', name: 'Hôtel Saint-Germain', color: '#6366f1', address: '12 Rue Saint-Germain, 75006 Paris', times: 'Check-in 15:00 / Check-out 11:00', conf: 'TBD-PAR-2027', price: '€185/night (4 nights)', notes: 'Walkable to Seine, Le Bon Marché & Saint-Germain wine bars.', map: 'https://maps.google.com/?q=Saint-Germain-des-Pres+Paris' },
       bcn: { id: 'bcn', name: 'Eixample Wine Boutique Hotel', color: '#0d9488', address: 'Carrer de València, Eixample, Barcelona', times: 'Check-in 15:00 / Check-out 11:00', conf: 'TBD-BCN-2027', price: '€165/night (4 nights)', notes: 'Near Passeig de Gràcia and tapas bars.', map: 'https://maps.google.com/?q=Eixample+Barcelona' }
@@ -498,7 +547,7 @@
           createdAt: 'Dec 17',
           votes: 2,
           comments: [
-            { author: 'Jacob', text: 'Heard no reservations—should we queue around 18:15?', at: 'Dec 17' }
+            { id: 'c1', author: 'Jacob', text: 'Heard no reservations—should we queue around 18:15?', at: 'Dec 17', image: '' }
           ]
         },
         {
@@ -511,6 +560,12 @@
           votes: 1,
           comments: []
         }
+      ],
+      mapPins: [
+        { id: 'p1', name: 'Eiffel Tower', city: 'paris', lat: 48.8584, lng: 2.2945, note: 'Day 2 morning' },
+        { id: 'p2', name: 'Louvre Museum', city: 'paris', lat: 48.8606, lng: 2.3376, note: 'Day 4 morning' },
+        { id: 'p3', name: 'Sagrada Família', city: 'barcelona', lat: 41.4036, lng: 2.1744, note: 'Day 6 morning' },
+        { id: 'p4', name: 'El Xampanyet', city: 'barcelona', lat: 41.3849, lng: 2.1816, note: 'Cava & tapas' }
       ],
       expenses: [
         { id: 'e1', desc: 'TGV Paris → Barcelona deposit', amount: 178.00, paidBy: 'Louix' },
@@ -525,13 +580,19 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('trip_state_v3') || 'null') || DEFAULT_STATE;
+    let state = JSON.parse(localStorage.getItem('trip_state_v4') || 'null') || DEFAULT_STATE;
     if (!state.ideaLogs) state.ideaLogs = DEFAULT_STATE.ideaLogs;
-    // Normalize any numeric ids from older saves to strings
+    if (!state.mapPins) state.mapPins = DEFAULT_STATE.mapPins;
     state.items.forEach(i => { i.id = String(i.id); });
-    const saveState = () => { localStorage.setItem('trip_state_v3', JSON.stringify(state)); };
+    state.ideaLogs.forEach(idea => {
+      (idea.comments || []).forEach((c, idx) => { if (!c.id) c.id = `c_${idea.id}_${idx}`; });
+    });
+    const saveState = () => {
+      try { localStorage.setItem('trip_state_v4', JSON.stringify(state)); }
+      catch { alert('Storage is full—try deleting old pasted images or connecting Firebase.'); }
+    };
 
-    // Time helpers
+    // Helpers
     function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
     function toHHMM(mins) { const h = Math.floor(mins / 60), m = mins % 60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; }
     function formatDur(mins) {
@@ -539,6 +600,24 @@
       if (h && m) return `${h}h${m}m`;
       if (h) return `${h}h`;
       return `${m}m`;
+    }
+    function compressImageFile(file, maxW = 900) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     // FX Converter
@@ -584,7 +663,7 @@
 
     // Tabs
     function switchTab(tab) {
-      ['dashboard','itinerary','expenses','checklists'].forEach(t => {
+      ['dashboard','itinerary','map','expenses','checklists'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -593,23 +672,24 @@
       });
       document.getElementById('dayJumpBar').classList.toggle('hidden', tab !== 'itinerary');
       document.getElementById('ideaDumpBar').classList.toggle('hidden', tab !== 'itinerary');
+      if (tab === 'map') {
+        initMap();
+        setTimeout(() => mapInstance?.invalidateSize(), 120);
+      }
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
     // Populate modal dropdowns
     function initModalSelects() {
-      const imDay = document.getElementById('imDay');
-      imDay.innerHTML = state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join('');
-      const imStart = document.getElementById('imStart');
+      document.getElementById('imDay').innerHTML = state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join('');
       let opts = '';
       for (let m = START_HOUR * 60; m < END_HOUR * 60; m += SLOT_MINUTES) {
         const t = toHHMM(m);
         opts += `<option value="${t}">${t}</option>`;
       }
-      imStart.innerHTML = opts;
+      document.getElementById('imStart').innerHTML = opts;
     }
 
-    // Overlap layout helper
     function layoutItems(dayItems) {
       const sorted = [...dayItems].sort((a, b) => toMins(a.start) - toMins(b.start) || b.duration - a.duration);
       const cols = [];
@@ -632,7 +712,6 @@
       return { icon: '🏛', label: 'Activity', cls: 'bg-emerald-50 dark:bg-emerald-950/45 border-emerald-300 dark:border-emerald-500/45' };
     }
 
-    // Render Everything
     function renderAll() {
       initModalSelects();
       renderJumpBar();
@@ -642,6 +721,7 @@
       renderExpenses();
       renderChecklists();
       renderSelectionDock();
+      if (mapInstance) renderMapPins();
     }
 
     function renderJumpBar() {
@@ -673,9 +753,7 @@
           const isSelected = selectedIds.has(item.id);
           const isIdea = item.status === 'idea';
           const cm = catMeta(item.type);
-          const bgClass = isIdea
-            ? `idea-card ${cm.cls} border-dashed`
-            : `${cm.cls}`;
+          const bgClass = isIdea ? `idea-card ${cm.cls} border-dashed` : `${cm.cls}`;
           const ringClass = isSelected ? 'ring-2 ring-indigo-500' : '';
           return `
             <div draggable="true" data-id="${item.id}"
@@ -722,7 +800,6 @@
 
         return `
           <div id="day-col-${d.day}" class="w-[310px] shrink-0 snap-start rounded-2xl bg-white dark:bg-surface hairline overflow-hidden shadow-sm">
-            <!-- Header -->
             <div class="p-3 text-white space-y-1.5" style="${headerBg}">
               <div class="flex items-center justify-between gap-2">
                 <div class="font-semibold text-sm">Day ${d.day}: ${d.title}</div>
@@ -735,16 +812,13 @@
                 </div>
               </div>
             </div>
-            <!-- Day Budget -->
             <div class="px-3 py-1.5 border-b border-slate-200 dark:border-white/5 flex items-center justify-between text-[11px] bg-slate-50 dark:bg-elevated/60">
               <span class="text-slate-500 dark:text-zinc-400">Day Budget</span>
               <span class="font-semibold tabular-nums">€${dayBudget.toFixed(2)} <span class="font-normal text-slate-400">(~HK$${Math.round(dayBudget * fxRate)})</span></span>
             </div>
-            <!-- Hotel Banner -->
             <div class="px-3 py-1.5 border-b border-slate-200 dark:border-white/5 flex items-center gap-1 overflow-x-auto">
               ${hotelPills}
             </div>
-            <!-- 30-min Slot Grid -->
             <div class="relative" style="height:${gridHeight}px">
               ${slotsHtml}
               <div class="absolute inset-0 left-9 pointer-events-none">
@@ -757,7 +831,7 @@
       }).join('');
     }
 
-    // Idea Dump Log Rendering
+    // Idea Dump Log Rendering (with image paste/upload + edit/delete comments)
     function renderIdeaLog() {
       document.getElementById('dumpCountBadge').textContent = state.ideaLogs.length;
       document.querySelectorAll('.dump-filter').forEach(b => {
@@ -772,11 +846,23 @@
       }
       list.innerHTML = filtered.map(idea => {
         const cm = catMeta(idea.category);
+        const pendingImg = pendingCommentImages[idea.id] || '';
         const commentsHtml = (idea.comments || []).map(c => `
-          <div class="text-[11px] bg-slate-100 dark:bg-elevated rounded-lg px-2 py-1">
-            <span class="font-semibold">${c.author}:</span> ${c.text}
-            <span class="text-[10px] opacity-50 ml-1">${c.at}</span>
+          <div class="text-[11px] bg-slate-100 dark:bg-elevated rounded-lg px-2.5 py-1.5 space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <span class="font-semibold">${c.author}:</span>
+                <span class="break-words">${c.text || ''}</span>
+                <span class="text-[10px] opacity-50 ml-1">${c.at}${c.edited ? ' (edited)' : ''}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 text-[10px]">
+                <button onclick="editIdeaComment('${idea.id}','${c.id}')" class="text-slate-400 hover:text-indigo-400" title="Edit comment">✎</button>
+                <button onclick="deleteIdeaComment('${idea.id}','${c.id}')" class="text-slate-400 hover:text-red-400" title="Delete comment">✕</button>
+              </div>
+            </div>
+            ${c.image ? `<img src="${c.image}" onclick="openLightbox(this.src)" class="max-h-40 rounded-lg border border-slate-200 dark:border-white/10 cursor-zoom-in" alt="Comment attachment" />` : ''}
           </div>`).join('');
+
         return `
           <div class="p-3.5 rounded-2xl bg-white dark:bg-surface hairline space-y-2.5 flex flex-col">
             <div class="flex items-start justify-between gap-2">
@@ -793,14 +879,125 @@
             </div>
             <div class="space-y-1.5 pt-1 border-t border-slate-200/70 dark:border-white/5 mt-auto">
               ${commentsHtml}
-              <form onsubmit="addIdeaComment(event,'${idea.id}')" class="flex gap-1.5">
-                <input name="comment" required placeholder="Reply as ${currentUser}..." class="flex-1 px-2 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
-                <button type="submit" class="px-2 py-1 text-[11px] rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20">Reply</button>
+              ${pendingImg ? `
+                <div class="relative inline-block">
+                  <img src="${pendingImg}" class="max-h-24 rounded-lg border border-indigo-400" />
+                  <button type="button" onclick="clearPendingImg('${idea.id}')" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] flex items-center justify-center">✕</button>
+                </div>` : ''}
+              <form onsubmit="addIdeaComment(event,'${idea.id}')" class="flex gap-1.5 items-center">
+                <input name="comment" onpaste="handleCommentPaste(event,'${idea.id}')" placeholder="Reply as ${currentUser} (Ctrl+V to paste image)..." class="flex-1 min-w-0 px-2 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-elevated hairline outline-none" />
+                <label class="px-1.5 py-1 text-[11px] rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 cursor-pointer shrink-0" title="Attach image">
+                  📎
+                  <input type="file" accept="image/*" class="hidden" onchange="handleCommentFile(event,'${idea.id}')" />
+                </label>
+                <button type="submit" class="px-2 py-1 text-[11px] rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 shrink-0">Reply</button>
               </form>
             </div>
           </div>`;
       }).join('');
     }
+
+    // Live Map Functions (Leaflet + OpenStreetMap + Nominatim)
+    function initMap() {
+      if (mapInstance) return;
+      mapInstance = L.map('tripMap').setView(CITY_CENTERS.paris.coords, 12);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(mapInstance);
+      radiusLayer = L.layerGroup().addTo(mapInstance);
+      pinLayer = L.layerGroup().addTo(mapInstance);
+
+      mapInstance.on('click', e => {
+        const name = prompt('Name for this pinned spot:');
+        if (!name || !name.trim()) return;
+        const note = prompt('Short note (optional):', '') || '';
+        const distParis = Math.hypot(e.latlng.lat - CITY_CENTERS.paris.coords[0], e.latlng.lng - CITY_CENTERS.paris.coords[1]);
+        const distBcn = Math.hypot(e.latlng.lat - CITY_CENTERS.barcelona.coords[0], e.latlng.lng - CITY_CENTERS.barcelona.coords[1]);
+        state.mapPins.push({
+          id: 'p' + Date.now(),
+          name: name.trim(),
+          city: distParis <= distBcn ? 'paris' : 'barcelona',
+          lat: e.latlng.lat,
+          lng: e.latlng.lng,
+          note: note.trim()
+        });
+        saveState();
+        renderMapPins();
+      });
+      renderMapPins();
+    }
+
+    window.focusMapCity = city => {
+      if (!mapInstance) initMap();
+      const c = CITY_CENTERS[city];
+      if (c) mapInstance.setView(c.coords, 12);
+    };
+
+    window.renderMapPins = () => {
+      if (!mapInstance) return;
+      radiusLayer.clearLayers();
+      pinLayer.clearLayers();
+      if (document.getElementById('toggleRadius')?.checked) {
+        Object.values(CITY_CENTERS).forEach(c => {
+          L.circle(c.coords, { radius: 10000, color: c.color, fillColor: c.color, fillOpacity: 0.08, weight: 1.5, dashArray: '5,5' }).addTo(radiusLayer);
+        });
+      }
+      state.mapPins.forEach(p => {
+        const m = L.marker([p.lat, p.lng]).addTo(pinLayer);
+        m.bindPopup(`<div class="text-xs"><strong>${p.name}</strong>${p.note ? `<br/>${p.note}` : ''}<br/><button onclick="deleteMapPin('${p.id}')" style="color:#ef4444;font-size:11px;margin-top:4px;cursor:pointer;">Delete pin</button></div>`);
+      });
+      document.getElementById('pinCount').textContent = state.mapPins.length;
+      document.getElementById('pinList').innerHTML = state.mapPins.map(p => `
+        <div class="p-2 rounded-xl bg-slate-50 dark:bg-elevated hairline flex items-start justify-between gap-2">
+          <button onclick="flyToPin(${p.lat},${p.lng})" class="text-left flex-1 min-w-0">
+            <div class="font-medium truncate">${p.name}</div>
+            <div class="text-[10px] text-slate-500 dark:text-zinc-400 truncate">${p.city === 'paris' ? 'Paris' : 'Barcelona'}${p.note ? ' • ' + p.note : ''}</div>
+          </button>
+          <button onclick="deleteMapPin('${p.id}')" class="text-slate-400 hover:text-red-400 text-[10px]">✕</button>
+        </div>`).join('') || '<div class="text-slate-400 italic text-[11px]">No pins yet.</div>';
+    };
+
+    window.flyToPin = (lat, lng) => { mapInstance?.setView([lat, lng], 15); };
+    window.deleteMapPin = id => {
+      state.mapPins = state.mapPins.filter(p => p.id !== id);
+      saveState();
+      renderMapPins();
+    };
+
+    document.getElementById('mapSearchForm').onsubmit = async e => {
+      e.preventDefault();
+      const q = document.getElementById('mapSearchInput').value.trim();
+      if (!q) return;
+      const status = document.getElementById('mapStatus');
+      status.textContent = `Searching "${q}"...`;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        if (!data || data.length === 0) {
+          status.textContent = `No results found for "${q}". Try adding "Paris" or "Barcelona".`;
+          return;
+        }
+        const hit = data[0];
+        const lat = parseFloat(hit.lat), lng = parseFloat(hit.lon);
+        const distParis = Math.hypot(lat - CITY_CENTERS.paris.coords[0], lng - CITY_CENTERS.paris.coords[1]);
+        const distBcn = Math.hypot(lat - CITY_CENTERS.barcelona.coords[0], lng - CITY_CENTERS.barcelona.coords[1]);
+        state.mapPins.push({
+          id: 'p' + Date.now(),
+          name: q,
+          city: distParis <= distBcn ? 'paris' : 'barcelona',
+          lat, lng,
+          note: (hit.display_name || '').split(',').slice(0, 2).join(',')
+        });
+        saveState();
+        renderMapPins();
+        mapInstance.setView([lat, lng], 15);
+        document.getElementById('mapSearchInput').value = '';
+        status.textContent = `Pinned: ${hit.display_name}`;
+      } catch {
+        status.textContent = 'Search failed. Please check your internet connection or click directly on the map.';
+      }
+    };
 
     function renderDashboard() {
       const pendingItems = state.items.filter(i => i.status === 'idea').length + state.tasks.filter(t => !t.done).length;
@@ -885,7 +1082,7 @@
       document.getElementById('selHkd').textContent = `HK$${Math.round(total * fxRate)}`;
     }
 
-    // Drag & Drop Handlers (fixed: slots receive drops reliably because overlay wrapper is pointer-events-none)
+    // Drag & Drop Handlers
     window.handleDragStart = (e, id) => {
       if (resizingId) { e.preventDefault(); return; }
       dragItemId = id;
@@ -911,7 +1108,6 @@
       if (item) {
         item.day = day;
         item.start = start;
-        // Clamp duration so card stays within grid bounds
         const maxDur = END_HOUR * 60 - toMins(start);
         if (item.duration > maxDur) item.duration = Math.max(30, maxDur);
         saveState();
@@ -920,7 +1116,7 @@
       dragItemId = null;
     };
 
-    // Resize Duration by dragging bottom edge
+    // Resize Duration
     window.startResize = (e, id) => {
       e.preventDefault();
       e.stopPropagation();
@@ -934,14 +1130,11 @@
 
       const onMove = ev => {
         if (!resizingId) return;
-        const deltaPx = ev.clientY - resizeStartY;
-        const deltaSlots = Math.round(deltaPx / SLOT_HEIGHT);
+        const deltaSlots = Math.round((ev.clientY - resizeStartY) / SLOT_HEIGHT);
         let newDur = resizeStartDur + deltaSlots * SLOT_MINUTES;
         const maxDur = END_HOUR * 60 - toMins(item.start);
         newDur = Math.max(30, Math.min(maxDur, newDur));
-        if (cardEl) {
-          cardEl.style.height = `${Math.max(36, (newDur / SLOT_MINUTES) * SLOT_HEIGHT - 4)}px`;
-        }
+        if (cardEl) cardEl.style.height = `${Math.max(36, (newDur / SLOT_MINUTES) * SLOT_HEIGHT - 4)}px`;
         item.duration = newDur;
       };
       const onUp = () => {
@@ -956,7 +1149,7 @@
       document.addEventListener('mouseup', onUp);
     };
 
-    // Idea Dump Handlers
+    // Idea Dump + Comment Image / Edit / Delete Handlers
     document.getElementById('ideaDumpForm').onsubmit = e => {
       e.preventDefault();
       const title = document.getElementById('dumpTitle').value.trim();
@@ -983,20 +1176,68 @@
     };
     window.deleteIdeaLog = id => {
       state.ideaLogs = state.ideaLogs.filter(x => x.id !== id);
+      delete pendingCommentImages[id];
       saveState();
+      renderIdeaLog();
+    };
+    window.handleCommentPaste = async (e, ideaId) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            pendingCommentImages[ideaId] = await compressImageFile(file);
+            renderIdeaLog();
+          }
+          break;
+        }
+      }
+    };
+    window.handleCommentFile = async (e, ideaId) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingCommentImages[ideaId] = await compressImageFile(file);
+      renderIdeaLog();
+    };
+    window.clearPendingImg = ideaId => {
+      delete pendingCommentImages[ideaId];
       renderIdeaLog();
     };
     window.addIdeaComment = (e, id) => {
       e.preventDefault();
       const idea = state.ideaLogs.find(x => x.id === id);
       const text = e.target.comment.value.trim();
-      if (idea && text) {
-        if (!idea.comments) idea.comments = [];
-        const at = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        idea.comments.push({ author: currentUser, text, at });
+      const image = pendingCommentImages[id] || '';
+      if (!idea || (!text && !image)) return;
+      if (!idea.comments) idea.comments = [];
+      const at = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      idea.comments.push({ id: 'c' + Date.now(), author: currentUser, text, at, image });
+      delete pendingCommentImages[id];
+      saveState();
+      renderIdeaLog();
+    };
+    window.editIdeaComment = (ideaId, commentId) => {
+      const idea = state.ideaLogs.find(x => x.id === ideaId);
+      const c = idea?.comments?.find(x => x.id === commentId);
+      if (!c) return;
+      const updated = prompt('Edit comment:', c.text || '');
+      if (updated !== null) {
+        c.text = updated.trim();
+        c.edited = true;
         saveState();
         renderIdeaLog();
       }
+    };
+    window.deleteIdeaComment = (ideaId, commentId) => {
+      const idea = state.ideaLogs.find(x => x.id === ideaId);
+      if (!idea) return;
+      idea.comments = (idea.comments || []).filter(x => x.id !== commentId);
+      saveState();
+      renderIdeaLog();
+    };
+    window.openLightbox = src => {
+      document.getElementById('imgLightboxSrc').src = src;
+      document.getElementById('imgLightbox').classList.remove('hidden');
     };
     window.promoteIdea = id => {
       const idea = state.ideaLogs.find(x => x.id === id);
