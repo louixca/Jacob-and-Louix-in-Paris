@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head><script type='text/javascript' nonce='bit/xyymJ+aw8X1uTdMpUA==' src='https://contribution.usercontent.google.com/U14i_agrXnmM5qky7SZQVk9M_JInZ49oYc3Mx702srBy62M93ZEEONE2ZHJNCuLUQldUlRjPx0G7xNj9DVEo4nTKK3JN0QXNtcp2jlNWUi73lBh7ljRRPPVfnYN-Bamgg6DlmEwVSWc-q8FP9tx5m3ldqMdqN3x0U9sjvb_mpGA_Uz5AmnN7dLyOe5sDir6mm_ddnyJPx_Gz5JqUdu7UZukNWllJ5gTEGIDgq8DEgqimUX0m3ZeMkdPu4zZOLytvTuyIDT3fyeR1F4jPBbvEQBL4rexi0jcFzuP5Ient-CRmTWSpB70mkjWIHrT5Jbeiy8Wunjw6GWyFVNZw1YjFyQYcX3Qkihfp5RQspn4ikxE6QLAGEEgzd2b07hyQIbBuX5xrqUgqvjUH9yYKFvQm-jr1-1VVCuD_XgsVx7L0Cr6jwAGyelJ7hamLDUX_gTpC077QPTFBSxHVwdBhVwRaJmt3zv4V1ziVAUgemuPtX342PJJOwGEXszAiiZ02C225xJY6sziUkE8CDf7ua41rBRSzmHYkA3eTRrzmjblcMlPZW3VK_6cOst1eElo7mCQqubIfCmNbpzICx8FzXhqgv7iGKByL3XbcOGqmD-Z1rlD6Va3SpzGKlbjTWaepkSt6B8mC3sMSwnLbt9l5RJJHh6mIs3h5BilTrpouvUnd8bFknshf_BfaS2G3mZrrns4REfDW2Aejfxd9DWRpkw'></script>
+<head><script type='text/javascript' nonce='6h4lufBQnR8THT945NbSlw==' src='https://contribution.usercontent.google.com/GOdPUM3Sysd54Nr5fVSgksiacJXv0dRUbSKtoE-DWLsA9ne3JtqFxKKJ0IDXJSw4Af43HDJLLdFvOfi-qTy0ykONuS1VzQSfHQOfdkaSuplchXxQOl4GDfq3DrqqZG6WKHdBJw1FK1frSA6jQFKlfG0sjTlvuSuWjtyZZ7aV6S4mJxn4SJmJIMYNw7RTo65hhXUDmytYpCopAbNVj_d-FYXZGQIBdy-YcbIwFg4i88TBIVnxG9CbtOa5zHNyTtnCUTuGlORwDWdtxJSzCtMGQ8gBBTBl1lXojYViStqpB8JCeodSUoNKRVYDqRJXK977eFGtZ-kP69BZ7vX211MKqtkzUJvU9wbp1PC-Zuy4YCVh6YebCGwJv5NRukajoLavg_4PaYwWv-poIHeXHg8Brz7D8M2QP5xosO-59Rh2CEB04qL6PU9zKeSd_Dn0uWphyeWTIuFoVXYDUKEAA6sVuU7O2piQVJB9L_6zF7wlQn6LsdPVGevAV0YNl4GLGyGqmxxqO6TH6d4JapG0eoj4fs0lVf1ud8x-KKBouU558jLGdkuU3HoaeAlXc8Kxzc7NBi6xQcMGAVHxzCWvZJlgp4eMbZw4G8mhw6Q00xtQ9R_XlF70UCA_iL-7uVNvoeXM4pggOvnCJEaPdMOs13_diuiKKS3lkozsYQkIPluqURZheAMU8VZaw1mF68qn3kWyWs7fisrWKtEIg0-Tww'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Europe Trip • Paris &amp; Barcelona</title>
@@ -81,6 +81,21 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-zinc-100 min-h-screen transition-colors duration-200">
 
+  <!-- AUTH OVERLAY (shown when not signed into Firebase) -->
+  <div id="authGate" class="hidden fixed inset-0 z-[100] bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-surface hairline p-6 text-center space-y-4 shadow-2xl">
+      <div class="text-3xl">✈️</div>
+      <div>
+        <h2 class="text-lg font-semibold text-white">2027 Europe Trip</h2>
+        <p class="text-xs text-zinc-400 mt-1">Paris &amp; Barcelona • 3–11 Apr 2027<br/>Sign in with a whitelisted Google account (Louix or Jacob) to sync live.</p>
+      </div>
+      <div id="authError" class="hidden text-xs text-red-400 bg-red-950/50 border border-red-500/30 rounded-lg p-2"></div>
+      <button id="googleSignInBtn" class="w-full py-2.5 px-4 rounded-xl bg-white text-slate-900 font-semibold text-xs hover:bg-slate-100 transition flex items-center justify-center gap-2">
+        <span>Sign in with Google</span>
+      </button>
+    </div>
+  </div>
+
   <!-- TOP UTILITY BAR -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-obsidian/85 border-b border-slate-200 dark:border-white/10">
     <div class="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -101,6 +116,12 @@
       </div>
 
       <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- Cloud Sync Status Pill -->
+        <div id="syncStatus" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated hairline text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="syncText">Connecting...</span>
+        </div>
+
         <!-- EUR <-> HKD Live Converter -->
         <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated hairline text-xs">
           <span class="font-medium text-slate-500 dark:text-zinc-400">€</span>
@@ -116,18 +137,19 @@
           <span id="themeIcon">☀️</span>
         </button>
 
-        <!-- Identity Switcher -->
+        <!-- Identity Switcher + Sign Out -->
         <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-elevated hairline text-xs">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <select id="userSelect" class="bg-transparent outline-none font-medium cursor-pointer">
             <option value="Louix">Louix</option>
             <option value="Jacob">Jacob</option>
           </select>
+          <button id="signOutBtn" class="hidden text-[10px] text-slate-400 hover:text-red-400 border-l border-slate-300 dark:border-white/10 pl-2" title="Sign out">Out</button>
         </div>
       </div>
     </div>
 
-    <!-- IDEA DUMP QUICK INPUT BAR (placed right BEFORE Jump to Day) -->
+    <!-- IDEA DUMP QUICK INPUT BAR -->
     <div id="ideaDumpBar" class="border-t border-slate-200/70 dark:border-white/5 px-4 py-2 max-w-[1600px] mx-auto flex flex-wrap items-center gap-2">
       <span class="text-[11px] font-medium text-amber-600 dark:text-amber-400 shrink-0">💡 Idea Dump:</span>
       <form id="ideaDumpForm" class="flex-1 flex flex-wrap items-center gap-1.5 min-w-[260px]">
@@ -210,7 +232,7 @@
       <!-- Horizontal Scrollable Calendar -->
       <div id="calendarBoard" class="slot-grid flex gap-4 overflow-x-auto pb-4 items-start snap-x"></div>
 
-      <!-- IDEA LOG / FORUM THREADS (AT BOTTOM SO IT NEVER DROWNS ITINERARY) -->
+      <!-- IDEA LOG / FORUM THREADS -->
       <div id="ideaLogSection" class="pt-6 border-t border-slate-200 dark:border-white/10 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -228,7 +250,7 @@
       </div>
     </section>
 
-    <!-- LIVE MAP TAB (Paris & Barcelona ~10km radius via Leaflet + OpenStreetMap) -->
+    <!-- LIVE MAP TAB -->
     <section id="tab-map" class="hidden space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap">
@@ -459,19 +481,27 @@
     <img id="imgLightboxSrc" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl" src="" alt="Preview" />
   </div>
 
-  <!-- FIREBASE CONFIG & APP SCRIPT -->
+  <!-- FIREBASE CONFIG & REAL-TIME SYNC SCRIPT -->
   <script type="module">
-    // =========================================================================
-    // 1. PASTE YOUR FIREBASE CONFIG BELOW (Project Settings -> 2027 Europe Trip)
-    // =========================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyB_1WpQBwBDeDXxpVBZPW9HRvAfPPrHYI8",
+      authDomain: "frosthaven-tracker-3c66c.firebaseapp.com",
+      projectId: "frosthaven-tracker-3c66c",
+      storageBucket: "frosthaven-tracker-3c66c.firebasestorage.app",
+      messagingSenderId: "876579701313",
+      appId: "1:876579701313:web:01a903ee9d8969f4b43cc0",
+      measurementId: "G-K5WK6T3P1Q"
     };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const tripDocRef = doc(db, "trips", "europe-2027");
+    const PERMANENT_STORAGE_KEY = "trip_state_main";
 
     const START_HOUR = 8;
     const END_HOUR = 23;
@@ -489,19 +519,15 @@
     let dumpFilter = 'all';
     let currentUser = localStorage.getItem('trip_user') || 'Louix';
     let dragItemId = null;
-
-    // Pending image data URLs per idea comment form
     let pendingCommentImages = {};
-
-    // Resize state
     let resizingId = null;
     let resizeStartY = 0;
     let resizeStartDur = 60;
-
-    // Leaflet map state
     let mapInstance = null;
     let pinLayer = null;
     let radiusLayer = null;
+    let unsubscribeTrip = null;
+    let isCloudReady = false;
 
     const HOTELS = {
       paris: { id: 'paris', name: 'Hôtel Saint-Germain', color: '#6366f1', address: '12 Rue Saint-Germain, 75006 Paris', times: 'Check-in 15:00 / Check-out 11:00', conf: 'TBD-PAR-2027', price: '€185/night (4 nights)', notes: 'Walkable to Seine, Le Bon Marché & Saint-Germain wine bars.', map: 'https://maps.google.com/?q=Saint-Germain-des-Pres+Paris' },
@@ -538,28 +564,8 @@
         { id: 'i15', day: 9, type: 'transit', title: 'Barcelona City → BCN Airport (Aerobús)', start: '11:00', duration: 60, status: 'planned', price: 7.25, priceDesc: 'per person', url: 'https://www.aerobusbarcelona.es/', notes: 'Flight back to HK' }
       ],
       ideaLogs: [
-        {
-          id: 'd1',
-          title: 'Frenchie Wine Bar (Bar à Vins, Rue du Nil)',
-          category: 'dining',
-          url: 'https://www.frenchie-bav.com/',
-          author: 'Louix',
-          createdAt: 'Dec 17',
-          votes: 2,
-          comments: [
-            { id: 'c1', author: 'Jacob', text: 'Heard no reservations—should we queue around 18:15?', at: 'Dec 17', image: '' }
-          ]
-        },
-        {
-          id: 'd2',
-          title: 'Bar Brutal (Natural Wine in El Born, BCN)',
-          category: 'dining',
-          url: 'https://canete.bar/',
-          author: 'Jacob',
-          createdAt: 'Dec 17',
-          votes: 1,
-          comments: []
-        }
+        { id: 'd1', title: 'Frenchie Wine Bar (Bar à Vins, Rue du Nil)', category: 'dining', url: 'https://www.frenchie-bav.com/', author: 'Louix', createdAt: 'Dec 17', votes: 2, comments: [{ id: 'c1', author: 'Jacob', text: 'Heard no reservations—should we queue around 18:15?', at: 'Dec 17', image: '' }] },
+        { id: 'd2', title: 'Bar Brutal (Natural Wine in El Born, BCN)', category: 'dining', url: 'https://canete.bar/', author: 'Jacob', createdAt: 'Dec 17', votes: 1, comments: [] }
       ],
       mapPins: [
         { id: 'p1', name: 'Eiffel Tower', city: 'paris', lat: 48.8584, lng: 2.2945, note: 'Day 2 morning' },
@@ -580,17 +586,107 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('trip_state_v4') || 'null') || DEFAULT_STATE;
-    if (!state.ideaLogs) state.ideaLogs = DEFAULT_STATE.ideaLogs;
-    if (!state.mapPins) state.mapPins = DEFAULT_STATE.mapPins;
-    state.items.forEach(i => { i.id = String(i.id); });
-    state.ideaLogs.forEach(idea => {
-      (idea.comments || []).forEach((c, idx) => { if (!c.id) c.id = `c_${idea.id}_${idx}`; });
-    });
-    const saveState = () => {
-      try { localStorage.setItem('trip_state_v4', JSON.stringify(state)); }
-      catch { alert('Storage is full—try deleting old pasted images or connecting Firebase.'); }
+    // Recover from any older localStorage keys automatically so nothing is lost
+    function loadInitialLocalState() {
+      const candidates = [PERMANENT_STORAGE_KEY, 'trip_state_v4', 'trip_state_v3', 'trip_state_v2'];
+      for (const k of candidates) {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.days) return normalizeState(parsed);
+          } catch {}
+        }
+      }
+      return normalizeState(structuredClone(DEFAULT_STATE));
+    }
+
+    function normalizeState(s) {
+      s.days = s.days || structuredClone(DEFAULT_STATE.days);
+      s.items = (s.items || []).map(i => ({ ...i, id: String(i.id) }));
+      s.ideaLogs = (s.ideaLogs || structuredClone(DEFAULT_STATE.ideaLogs)).map(idea => ({
+        ...idea,
+        comments: (idea.comments || []).map((c, idx) => ({ ...c, id: c.id || `c_${idea.id}_${idx}` }))
+      }));
+      s.mapPins = s.mapPins || structuredClone(DEFAULT_STATE.mapPins);
+      s.expenses = s.expenses || [];
+      s.tasks = s.tasks || [];
+      return s;
+    }
+
+    let state = loadInitialLocalState();
+
+    function setSyncBadge(status, colorClass) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${colorClass}`;
+      if (txt) txt.textContent = status;
+    }
+
+    async function saveState() {
+      try { localStorage.setItem(PERMANENT_STORAGE_KEY, JSON.stringify(state)); } catch {}
+      if (auth.currentUser && isCloudReady) {
+        try {
+          setSyncBadge('Saving...', 'bg-amber-400');
+          await setDoc(tripDocRef, { ...state, updatedAt: Date.now(), updatedBy: currentUser });
+          setSyncBadge('Synced', 'bg-emerald-500');
+        } catch (err) {
+          console.error('Firestore save error:', err);
+          setSyncBadge('Sync Error', 'bg-red-500');
+        }
+      }
+    }
+
+    // Auth & Firestore Live Sync
+    document.getElementById('googleSignInBtn').onclick = async () => {
+      const errBox = document.getElementById('authError');
+      errBox.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        errBox.textContent = err.message || 'Sign-in failed.';
+        errBox.classList.remove('hidden');
+      }
     };
+    document.getElementById('signOutBtn').onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, user => {
+      const gate = document.getElementById('authGate');
+      const signOutBtn = document.getElementById('signOutBtn');
+      if (!user) {
+        gate.classList.remove('hidden');
+        signOutBtn.classList.add('hidden');
+        if (unsubscribeTrip) { unsubscribeTrip(); unsubscribeTrip = null; }
+        isCloudReady = false;
+        setSyncBadge('Signed Out', 'bg-red-500');
+        return;
+      }
+      gate.classList.add('hidden');
+      signOutBtn.classList.remove('hidden');
+      setSyncBadge('Loading...', 'bg-amber-400');
+
+      if (unsubscribeTrip) unsubscribeTrip();
+      unsubscribeTrip = onSnapshot(tripDocRef, snap => {
+        isCloudReady = true;
+        if (snap.exists()) {
+          state = normalizeState(snap.data());
+          try { localStorage.setItem(PERMANENT_STORAGE_KEY, JSON.stringify(state)); } catch {}
+          setSyncBadge('Synced', 'bg-emerald-500');
+          renderAll();
+        } else {
+          // First time connecting to Firestore: upload local/recovered state cleanly
+          saveState();
+          renderAll();
+        }
+      }, err => {
+        console.error('Firestore read error:', err);
+        setSyncBadge('Access Denied', 'bg-red-500');
+        const errBox = document.getElementById('authError');
+        errBox.textContent = `Signed in as ${user.email}, but Firestore denied access. Make sure this email is in your Firestore rules allowlist.`;
+        errBox.classList.remove('hidden');
+        gate.classList.remove('hidden');
+      });
+    });
 
     // Helpers
     function toMins(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; }
@@ -612,7 +708,7 @@
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
           };
           img.src = ev.target.result;
         };
@@ -679,7 +775,6 @@
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-    // Populate modal dropdowns
     function initModalSelects() {
       document.getElementById('imDay').innerHTML = state.days.map(d => `<option value="${d.day}">Day ${d.day} (${d.date})</option>`).join('');
       let opts = '';
@@ -831,7 +926,6 @@
       }).join('');
     }
 
-    // Idea Dump Log Rendering (with image paste/upload + edit/delete comments)
     function renderIdeaLog() {
       document.getElementById('dumpCountBadge').textContent = state.ideaLogs.length;
       document.querySelectorAll('.dump-filter').forEach(b => {
@@ -897,7 +991,6 @@
       }).join('');
     }
 
-    // Live Map Functions (Leaflet + OpenStreetMap + Nominatim)
     function initMap() {
       if (mapInstance) return;
       mapInstance = L.map('tripMap').setView(CITY_CENTERS.paris.coords, 12);
